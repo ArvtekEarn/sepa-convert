@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fichier SEPA ING depuis Excel – virement groupé dans Business&#x27;Bank</title>
+<meta name="description" content="Créez un fichier de virements SEPA (XML pain.001) depuis votre liste Excel ou CSV et chargez-le dans ING Business&#x27;Bank. IBAN et communications structurées vérifiés, gratuit, rien n&#x27;est envoyé ici.">
+<link rel="canonical" href="https://arvtekearn.github.io/sepa-convert/fr/fichier-sepa-ing/">
+<link rel="alternate" hreflang="en" href="https://arvtekearn.github.io/sepa-convert/ing-sepa-payment-file/">
+<link rel="alternate" hreflang="fr" href="https://arvtekearn.github.io/sepa-convert/fr/fichier-sepa-ing/">
+<link rel="alternate" hreflang="nl" href="https://arvtekearn.github.io/sepa-convert/nl/ing-betaalbestand/">
+<link rel="alternate" hreflang="x-default" href="https://arvtekearn.github.io/sepa-convert/ing-sepa-payment-file/">
+<style>
+  :root { --fg:#1d1d1f; --bg:#fff; --mute:#666; --line:#ddd; --acc:#1f5fa8; --ok:#1e8449; --warn:#b9770e; --card:#f7f7f8; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#eee; --bg:#151517; --mute:#aaa; --line:#333; --acc:#6aa8ff; --card:#1f1f22; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 820px; margin: 0 auto; padding: 20px 18px 60px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  header nav a { margin-left: 8px; color: var(--mute); text-decoration: none; font-size: .9rem; }
+  header nav a[aria-current] { color: var(--fg); font-weight: 600; }
+  h1 { font-size: 1.6rem; line-height:1.25; margin: 18px 0 6px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  p.lead { color: var(--mute); margin-top: 0; }
+  #drop { border: 2px dashed var(--line); border-radius: 14px; padding: 28px 18px; text-align: center; margin: 18px 0 8px; }
+  #drop.over { border-color: var(--acc); }
+  .btn { display:inline-block; background: var(--acc); color:#fff; border:0; border-radius: 10px; padding: 9px 15px; cursor:pointer; margin: 4px; font: inherit; text-decoration:none; }
+  .btn.alt { background: transparent; color: var(--acc); border: 1px solid var(--acc); }
+  .small { font-size: .9rem; color: var(--mute); }
+  .file { border:1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 12px 0; background: var(--card); }
+  .file h3 { margin: 0 0 4px; font-size: 1rem; word-break: break-all; }
+  .pv { display:flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+  .pv figure { margin:0; flex: 1 1 240px; }
+  .pv figcaption { font-size: .8rem; color: var(--mute); }
+  .pv canvas, .pv img { width: 100%; height: 280px; object-fit: contain; background:#fff; border:1px solid var(--line); border-radius: 8px; }
+  .err { color: #c0392b; } .warn { color: var(--warn); }
+  details { border-top: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  footer { margin-top: 40px; font-size: .85rem; color: var(--mute); }
+  .layers { font-size:.85rem; color: var(--mute); max-height: 160px; overflow:auto; margin: 6px 0; }
+  progress { width: 100%; }
+  a.brand { color: inherit; text-decoration: none; }
+  nav.guides { line-height: 1.9; }
+  nav.guides a { color: var(--mute); }
+  ul.notes { font-size: .9rem; margin: 6px 0; padding-left: 20px; }
+  .f { display:flex; flex-direction:column; gap:2px; font-size:.9rem; }
+  .f span { color: var(--mute); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 14px; margin: 10px 0; }
+  input[type=text], input[type=date], select { font: inherit; padding: 7px 9px; border:1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  .chk { display:block; margin: 8px 0; font-size:.95rem; }
+  .box { border:1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 14px 0; background: var(--card); }
+  .box h2 { margin-top: 2px; }
+  .tablewrap { overflow:auto; max-height: 460px; border:1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: var(--card); }
+  td.num { text-align: right; white-space: nowrap; } td.mono { font-family: ui-monospace, monospace; white-space: nowrap; }
+  tr.bad td { background: rgba(192,57,43,.07); }
+  .sum { font-size: 1.05rem; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  #done { border-color: var(--ok); }
+  .extra p { margin: 8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="../../fr/"><strong>Excel → fichier SEPA</strong></a>
+    <nav><a href="../../ing-sepa-payment-file/" hreflang="en">EN</a> <a href="../../fr/fichier-sepa-ing/" aria-current="page" hreflang="fr">FR</a> <a href="../../nl/ing-betaalbestand/" hreflang="nl">NL</a></nav>
+  </header>
+  <h1>Virement groupé chez ING : d&#x27;Excel au fichier SEPA XML</h1>
+  <p class="lead">ING accepte les lots de paiements sous forme de fichier XML ISO 20022 pain.001 dans Business&#x27;Bank. Déposez votre tableau ici, vérifiez chaque ligne, téléchargez le fichier et chargez-le chez ING : une seule signature au lieu de taper chaque virement.</p>
+  <div id="drop">
+    <p><strong>Déposez un fichier Excel (.xlsx) ou CSV ici</strong></p>
+    <p class="small">ou</p>
+    <label class="btn">Choisir un fichier<input id="pick" type="file" accept=".xlsx,.xlsm,.csv,.txt" hidden></label>
+    <p class="small">Votre fichier ne quitte jamais votre ordinateur : tout se passe dans votre navigateur. <a href="#" id="example">Télécharger un fichier d&#x27;exemple</a></p>
+    <p id="status" class="small" role="status"></p>
+  </div>
+  <div id="work" hidden>
+    <section class="box"><h2>1. Colonnes</h2><div id="mapping"></div></section>
+    <section class="box"><h2>2. Votre compte (le payeur)</h2>
+      <div class="grid">
+        <label class="f"><span>Nom du titulaire du compte *</span><input type="text" id="d_name" autocomplete="organization" maxlength="140"></label>
+        <label class="f"><span>Votre IBAN *</span><input type="text" id="d_iban" placeholder="BE.. .... .... ...." maxlength="42"></label>
+        <label class="f"><span>BIC de votre banque (facultatif)</span><input type="text" id="d_bic" maxlength="11"></label>
+        <label class="f"><span>Date d&#x27;exécution *</span><input type="date" id="d_date"></label>
+        <label class="f"><span>Format du fichier</span><select id="d_ver"><option value="09">pain.001.001.09 (actuel, recommandé)</option><option value="03">pain.001.001.03 (anciens logiciels bancaires)</option></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="d_batch" checked> Une seule ligne sur mon extrait pour tout le lot (batch booking)</label>
+    </section>
+    <section class="box"><h2>3. Vérifier et télécharger</h2>
+      <div id="result"></div>
+      <label class="chk" id="skipbox" hidden><input type="checkbox" id="skip"> Laisser de côté les lignes en erreur (elles ne sont pas payées)</label>
+      <button class="btn" id="dl" disabled>Télécharger le fichier SEPA (XML)</button> <span class="small" id="dl_hint"></span>
+    </section>
+    <section class="box" id="done" hidden><p id="done_text"></p><p class="small">Importez-le dans votre banque en ligne (menu fichiers de paiement ou import de lot), vérifiez que la banque affiche le même nombre et le même total, puis signez. La banque contrôle encore le fichier avant tout paiement.</p></section>
+  </div>
+  <div class="extra"><p>Le Payment File Centre d&#x27;ING Belgique accepte pain.001.001.02, .03 et .09 (guide utilisateur de décembre 2026). 10 Mo représentent environ 15 000 paiements avec cette page. Les noms de menus sont traduits du guide anglais et peuvent différer un peu dans votre langue.</p><p>Nous n&#x27;avons pas confirmé d&#x27;import de fichier dans Home&#x27;Bank pour les comptes privés.</p><p>Sans lien avec ING. Les menus des banques changent : si une étape diffère, cherchez « fichiers de paiement » ou « charger ».</p></div>
+  <h2>Comment charger le fichier chez ING</h2>
+  <ol><li>Connectez-vous à ING Business&#x27;Bank et ouvrez Fichiers de paiement › Charger ou créer › Charger un fichier.</li><li>Choisissez le XML téléchargé ici (jusqu&#x27;à 10 Mo par fichier).</li><li>Envoyez-le pour exécution, puis signez-le dans Fichiers à signer.</li></ol>
+  <h2>Questions</h2>
+  <details><summary>Quelles banques acceptent ce fichier ?</summary><p>pain.001 est la norme ISO 20022 des virements SEPA que les banques de la zone SEPA acceptent à l&#x27;import, en général dans la banque en ligne pour professionnels ou le menu des paiements groupés. La plupart prennent pain.001.001.09 ; si la vôtre refuse la version, téléchargez à nouveau le fichier en pain.001.001.03. En Belgique, voir les pages KBC, BNP Paribas Fortis, Belfius et ING ci-dessous.</p></details>
+  <details><summary>Mes données sont-elles envoyées quelque part ?</summary><p>Non. La page lit le tableau et écrit le XML dans votre navigateur, en JavaScript. Rien n&#x27;est envoyé à un serveur, rien n&#x27;est conservé. Une fois la page chargée, elle fonctionne même hors ligne.</p></details>
+  <details><summary>Qu&#x27;est-ce qui est vérifié ?</summary><p>Chaque IBAN (longueur selon le pays et chiffres de contrôle ; pour les comptes belges aussi le contrôle national), le format du BIC, la communication structurée belge (+++123/4567/89002+++, modulo 97) et la référence RF, les montants (positifs, 2 décimales au plus ; 1.234,56 et 1,234.56 sont lus tous les deux), votre IBAN et une date d&#x27;exécution qui n&#x27;est pas passée. Les doublons sont signalés. Une ligne en erreur n&#x27;entre pas dans le fichier, sauf si vous choisissez de la laisser de côté.</p></details>
+  <details><summary>Comment indiquer une communication structurée (OGM) ou une référence RF ?</summary><p>Mettez-la dans la colonne communication telle qu&#x27;elle figure sur la facture : +++090/9337/55493+++, ***090/9337/55493*** ou RF18 5390 0754 7034. Elle est reconnue, vérifiée et écrite comme référence structurée, pour que la comptabilité du fournisseur rapproche le paiement automatiquement. Tout autre texte devient une communication libre (140 caractères au plus).</p></details>
+  <details><summary>Que deviennent les accents et les caractères spéciaux ?</summary><p>Les fichiers SEPA n&#x27;acceptent que les lettres latines de base, les chiffres et / - ? : ( ) . , &#x27; +. Les accents sont retirés (é → e, ß → ss), &amp; devient +, les autres signes sont remplacés. Les lignes modifiées sont signalées pour que vous puissiez les vérifier.</p></details>
+  <details><summary>Puis-je aussi encaisser par domiciliation (pain.008) ?</summary><p>Pas encore. Cette page fait des virements (vous payez). Les fichiers de domiciliation pour les cotisations, avec la liste des mandats, sont prévus.</p></details>
+  <details><summary>Y a-t-il une limite au nombre de paiements ?</summary><p>Pas dans la page : des milliers de lignes prennent une seconde. Votre banque peut limiter la taille d&#x27;un fichier ; dans ce cas, divisez le tableau. Le total et le nombre sont écrits dans le fichier, et la banque les compare avant que vous signiez.</p></details>
+  <footer><nav class="guides" aria-label="Guides"><strong>Guides:</strong> <a href="../../fr/">Convertisseur Excel vers SEPA</a> · <a href="../../fr/csv-vers-xml-sepa/">Convertir un CSV en XML SEPA (pain.001)</a> · <a href="../../fr/virement-groupe/">Faire un virement groupé depuis Excel</a> · <a href="../../fr/communication-structuree/">Communication structurée (+++…+++) : vérifier et payer en lot</a> · <a href="../../fr/fichier-sepa-kbc/">Virement groupé chez KBC : d&#x27;Excel au fichier SEPA XML</a> · <a href="../../fr/fichier-sepa-bnp-paribas-fortis/">Virement groupé chez BNP Paribas Fortis : d&#x27;Excel au fichier SEPA XML</a> · <a href="../../fr/fichier-sepa-belfius/">Virement groupé chez Belfius : d&#x27;Excel au fichier SEPA XML</a> · <a href="../../fr/fichier-sepa-ing/" aria-current="page">Virement groupé chez ING : d&#x27;Excel au fichier SEPA XML</a></nav><p>Gratuit et open source. Sans lien avec une banque. Vérifiez le nombre et le total dans votre banque avant de signer. <a href="https://github.com/ArvtekEarn/sepa-convert">Code source</a></p></footer>
+</main>
+<script>window.T = {"lang": "fr", "path": "fr/fichier-sepa-ing/", "brand": "Excel → fichier SEPA", "title": "Fichier SEPA ING depuis Excel – virement groupé dans Business'Bank", "desc": "Créez un fichier de virements SEPA (XML pain.001) depuis votre liste Excel ou CSV et chargez-le dans ING Business'Bank. IBAN et communications structurées vérifiés, gratuit, rien n'est envoyé ici.", "h1": "Virement groupé chez ING : d'Excel au fichier SEPA XML", "lead": "ING accepte les lots de paiements sous forme de fichier XML ISO 20022 pain.001 dans Business'Bank. Déposez votre tableau ici, vérifiez chaque ligne, téléchargez le fichier et chargez-le chez ING : une seule signature au lieu de taper chaque virement.", "drop": "Déposez un fichier Excel (.xlsx) ou CSV ici", "or": "ou", "pick": "Choisir un fichier", "private": "Votre fichier ne quitte jamais votre ordinateur : tout se passe dans votre navigateur.", "example": "Télécharger un fichier d'exemple", "working": "Lecture…", "err_bad": "Impossible de lire ce fichier. Enregistrez-le en .xlsx ou .csv et réessayez.", "err_xls": "C'est un ancien fichier Excel 97–2003 (.xls). Dans Excel : Fichier › Enregistrer sous › Classeur Excel (.xlsx) ou CSV, puis déposez-le ici.", "err_not_xlsx": "Impossible de lire ce fichier comme Excel. Enregistrez-le en .xlsx ou .csv (LibreOffice et Numbers le font aussi) et réessayez.", "err_empty": "Ce fichier ne contient pas de données.", "rows_n": "lignes", "sheet": "Feuille", "has_header": "La première ligne contient les noms des colonnes", "none": "(aucune)", "f_name": "Nom du bénéficiaire", "f_iban": "IBAN", "f_bic": "BIC (facultatif)", "f_amount": "Montant (EUR)", "f_ref": "Communication ou référence", "f_e2e": "Votre identifiant de paiement (facultatif)", "map_h": "1. Colonnes", "map_missing": "Choisissez la colonne pour :", "debtor_h": "2. Votre compte (le payeur)", "d_name": "Nom du titulaire du compte", "d_iban": "Votre IBAN", "d_bic": "BIC de votre banque (facultatif)", "d_date": "Date d'exécution", "d_ver": "Format du fichier", "ver09": "pain.001.001.09 (actuel, recommandé)", "ver03": "pain.001.001.03 (anciens logiciels bancaires)", "d_batch": "Une seule ligne sur mon extrait pour tout le lot (batch booking)", "check_h": "3. Vérifier et télécharger", "skip": "Laisser de côté les lignes en erreur (elles ne sont pas payées)", "dl": "Télécharger le fichier SEPA (XML)", "dl_hint": "Corrigez d'abord les erreurs ci-dessus.", "payments": "paiements", "total": "total", "with_errors": "lignes en erreur", "c_line": "Ligne", "c_check": "Contrôle", "r_ogm": "structurée", "r_rf": "RF", "r_text": "libre", "done": "{file} est prêt : {n} paiements, {total}, à exécuter le {date}.", "done_skipped": "{n} lignes en erreur ont été laissées de côté.", "after": "Importez-le dans votre banque en ligne (menu fichiers de paiement ou import de lot), vérifiez que la banque affiche le même nombre et le même total, puis signez. La banque contrôle encore le fichier avant tout paiement.", "ex_head": "Nom;IBAN;Montant;Communication", "ex_rows": ["Jan Peeters;BE71 0961 2345 6769;125,00;+++090/9337/55493+++", "Marie Dubois;FR14 2004 1010 0505 0001 3M02 606;40,50;Remboursement stage été", "Anna Schmidt;DE89 3704 0044 0532 0130 00;15,00;RF18 5390 0754 7034"], "ex_file": "exemple-sepa.csv", "e_name_empty": "Nom manquant", "e_chars": "Accents et caractères spéciaux remplacés (jeu de caractères SEPA)", "e_name_cut": "Nom coupé à 70 caractères", "e_iban_empty": "IBAN manquant", "e_iban_chars": "L'IBAN contient des caractères non valides", "e_iban_country": "Code pays inconnu dans l'IBAN", "e_iban_length": "Longueur de l'IBAN incorrecte pour ce pays", "e_iban_checksum": "Chiffres de contrôle de l'IBAN incorrects (faute de frappe ?)", "e_iban_be_national": "Contrôle du numéro de compte belge incorrect (faute de frappe ?)", "e_iban_not_sepa": "Pays hors zone SEPA", "e_bic": "BIC non valide (8 ou 11 caractères)", "e_bic_country": "Le pays du BIC diffère de celui de l'IBAN", "e_amount_amount": "Montant manquant ou non numérique", "e_amount_decimals": "Montant avec plus de 2 décimales, ou séparateur de milliers ambigu", "e_amount_negative": "Montant négatif", "e_amount_zero": "Montant nul", "e_amount_too_big": "Montant supérieur à 999 999 999,99", "e_ogm": "Communication structurée : chiffres de contrôle incorrects", "e_rf": "Référence RF : chiffres de contrôle incorrects", "e_ref_cut": "Communication coupée à 140 caractères", "e_e2e": "Identifiant de paiement sans caractère utilisable", "e_duplicate": "Même IBAN, montant et communication qu'une ligne précédente", "e_debtor_name": "Indiquez le nom du titulaire", "e_debtor_iban": "Votre IBAN n'est pas valide", "e_debtor_iban_not_sepa": "Votre IBAN est hors zone SEPA", "e_debtor_bic": "Votre BIC n'est pas valide", "e_date": "Indiquez la date d'exécution", "e_date_past": "La date d'exécution est passée", "e_date_weekend": "Cette date tombe un week-end : la banque exécutera le jour ouvrable suivant", "how_h": "Comment charger le fichier chez ING", "how_1": "Mettez vos paiements dans Excel, Google Sheets, LibreOffice ou Numbers : une ligne par paiement avec le nom, l'IBAN, le montant et la communication. Enregistrez en .xlsx ou .csv.", "how_2": "Déposez le fichier ici. Les colonnes sont reconnues en français, néerlandais, anglais et allemand ; corrigez-les si besoin. Indiquez votre propre compte et la date d'exécution.", "how_3": "Vérifiez la liste, le nombre et le total, puis téléchargez le XML et importez-le dans votre banque en ligne. Vous signez le lot une fois au lieu de taper chaque virement.", "faq_h": "Questions", "q1": "Quelles banques acceptent ce fichier ?", "a1": "pain.001 est la norme ISO 20022 des virements SEPA que les banques de la zone SEPA acceptent à l'import, en général dans la banque en ligne pour professionnels ou le menu des paiements groupés. La plupart prennent pain.001.001.09 ; si la vôtre refuse la version, téléchargez à nouveau le fichier en pain.001.001.03. En Belgique, voir les pages KBC, BNP Paribas Fortis, Belfius et ING ci-dessous.", "q2": "Mes données sont-elles envoyées quelque part ?", "a2": "Non. La page lit le tableau et écrit le XML dans votre navigateur, en JavaScript. Rien n'est envoyé à un serveur, rien n'est conservé. Une fois la page chargée, elle fonctionne même hors ligne.", "q3": "Qu'est-ce qui est vérifié ?", "a3": "Chaque IBAN (longueur selon le pays et chiffres de contrôle ; pour les comptes belges aussi le contrôle national), le format du BIC, la communication structurée belge (+++123/4567/89002+++, modulo 97) et la référence RF, les montants (positifs, 2 décimales au plus ; 1.234,56 et 1,234.56 sont lus tous les deux), votre IBAN et une date d'exécution qui n'est pas passée. Les doublons sont signalés. Une ligne en erreur n'entre pas dans le fichier, sauf si vous choisissez de la laisser de côté.", "q4": "Comment indiquer une communication structurée (OGM) ou une référence RF ?", "a4": "Mettez-la dans la colonne communication telle qu'elle figure sur la facture : +++090/9337/55493+++, ***090/9337/55493*** ou RF18 5390 0754 7034. Elle est reconnue, vérifiée et écrite comme référence structurée, pour que la comptabilité du fournisseur rapproche le paiement automatiquement. Tout autre texte devient une communication libre (140 caractères au plus).", "q5": "Que deviennent les accents et les caractères spéciaux ?", "a5": "Les fichiers SEPA n'acceptent que les lettres latines de base, les chiffres et / - ? : ( ) . , ' +. Les accents sont retirés (é → e, ß → ss), & devient +, les autres signes sont remplacés. Les lignes modifiées sont signalées pour que vous puissiez les vérifier.", "q6": "Puis-je aussi encaisser par domiciliation (pain.008) ?", "a6": "Pas encore. Cette page fait des virements (vous payez). Les fichiers de domiciliation pour les cotisations, avec la liste des mandats, sont prévus.", "q7": "Y a-t-il une limite au nombre de paiements ?", "a7": "Pas dans la page : des milliers de lignes prennent une seconde. Votre banque peut limiter la taille d'un fichier ; dans ce cas, divisez le tableau. Le total et le nombre sont écrits dans le fichier, et la banque les compare avant que vous signiez.", "foot": "Gratuit et open source. Sans lien avec une banque. Vérifiez le nombre et le total dans votre banque avant de signer.", "src": "Code source", "e_non_eea": "Hors EEE : votre banque peut exiger votre adresse postale pour ce paiement", "e_date_far": "La date d'exécution est à plus d'un an", "home_path": "fr/"};</script>
+<script type="module" src="../../app.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Virement groupé chez ING : d'Excel au fichier SEPA XML", "url": "https://arvtekearn.github.io/sepa-convert/fr/fichier-sepa-ing/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "fr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Créez un fichier de virements SEPA (XML pain.001) depuis votre liste Excel ou CSV et chargez-le dans ING Business'Bank. IBAN et communications structurées vérifiés, gratuit, rien n'est envoyé ici."}</script>
+</body>
+</html>

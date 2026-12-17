@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belfius SEPA payment file from Excel – upload a batch in Belfius Direct Net</title>
+<meta name="description" content="Make a SEPA payment file (pain.001 XML) from your Excel or CSV list and upload it in Belfius Belfius Direct Net. IBANs and structured communications checked, free, nothing uploaded here.">
+<link rel="canonical" href="https://arvtekearn.github.io/sepa-convert/belfius-sepa-payment-file/">
+<link rel="alternate" hreflang="en" href="https://arvtekearn.github.io/sepa-convert/belfius-sepa-payment-file/">
+<link rel="alternate" hreflang="fr" href="https://arvtekearn.github.io/sepa-convert/fr/fichier-sepa-belfius/">
+<link rel="alternate" hreflang="nl" href="https://arvtekearn.github.io/sepa-convert/nl/belfius-betaalbestand/">
+<link rel="alternate" hreflang="x-default" href="https://arvtekearn.github.io/sepa-convert/belfius-sepa-payment-file/">
+<style>
+  :root { --fg:#1d1d1f; --bg:#fff; --mute:#666; --line:#ddd; --acc:#1f5fa8; --ok:#1e8449; --warn:#b9770e; --card:#f7f7f8; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#eee; --bg:#151517; --mute:#aaa; --line:#333; --acc:#6aa8ff; --card:#1f1f22; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 820px; margin: 0 auto; padding: 20px 18px 60px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  header nav a { margin-left: 8px; color: var(--mute); text-decoration: none; font-size: .9rem; }
+  header nav a[aria-current] { color: var(--fg); font-weight: 600; }
+  h1 { font-size: 1.6rem; line-height:1.25; margin: 18px 0 6px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  p.lead { color: var(--mute); margin-top: 0; }
+  #drop { border: 2px dashed var(--line); border-radius: 14px; padding: 28px 18px; text-align: center; margin: 18px 0 8px; }
+  #drop.over { border-color: var(--acc); }
+  .btn { display:inline-block; background: var(--acc); color:#fff; border:0; border-radius: 10px; padding: 9px 15px; cursor:pointer; margin: 4px; font: inherit; text-decoration:none; }
+  .btn.alt { background: transparent; color: var(--acc); border: 1px solid var(--acc); }
+  .small { font-size: .9rem; color: var(--mute); }
+  .file { border:1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 12px 0; background: var(--card); }
+  .file h3 { margin: 0 0 4px; font-size: 1rem; word-break: break-all; }
+  .pv { display:flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+  .pv figure { margin:0; flex: 1 1 240px; }
+  .pv figcaption { font-size: .8rem; color: var(--mute); }
+  .pv canvas, .pv img { width: 100%; height: 280px; object-fit: contain; background:#fff; border:1px solid var(--line); border-radius: 8px; }
+  .err { color: #c0392b; } .warn { color: var(--warn); }
+  details { border-top: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  footer { margin-top: 40px; font-size: .85rem; color: var(--mute); }
+  .layers { font-size:.85rem; color: var(--mute); max-height: 160px; overflow:auto; margin: 6px 0; }
+  progress { width: 100%; }
+  a.brand { color: inherit; text-decoration: none; }
+  nav.guides { line-height: 1.9; }
+  nav.guides a { color: var(--mute); }
+  ul.notes { font-size: .9rem; margin: 6px 0; padding-left: 20px; }
+  .f { display:flex; flex-direction:column; gap:2px; font-size:.9rem; }
+  .f span { color: var(--mute); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 14px; margin: 10px 0; }
+  input[type=text], input[type=date], select { font: inherit; padding: 7px 9px; border:1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  .chk { display:block; margin: 8px 0; font-size:.95rem; }
+  .box { border:1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 14px 0; background: var(--card); }
+  .box h2 { margin-top: 2px; }
+  .tablewrap { overflow:auto; max-height: 460px; border:1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: var(--card); }
+  td.num { text-align: right; white-space: nowrap; } td.mono { font-family: ui-monospace, monospace; white-space: nowrap; }
+  tr.bad td { background: rgba(192,57,43,.07); }
+  .sum { font-size: 1.05rem; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  #done { border-color: var(--ok); }
+  .extra p { margin: 8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="../"><strong>Excel → SEPA XML</strong></a>
+    <nav><a href="../belfius-sepa-payment-file/" aria-current="page" hreflang="en">EN</a> <a href="../fr/fichier-sepa-belfius/" hreflang="fr">FR</a> <a href="../nl/belfius-betaalbestand/" hreflang="nl">NL</a></nav>
+  </header>
+  <h1>Upload a batch of payments to Belfius: from Excel to SEPA XML</h1>
+  <p class="lead">Belfius takes payment batches as an ISO 20022 pain.001 XML file in Belfius Direct Net. Drop your spreadsheet here, check every line, download the file, and upload it to Belfius: one signature instead of typing each transfer.</p>
+  <div id="drop">
+    <p><strong>Drop an Excel (.xlsx) or CSV file here</strong></p>
+    <p class="small">or</p>
+    <label class="btn">Choose a file<input id="pick" type="file" accept=".xlsx,.xlsm,.csv,.txt" hidden></label>
+    <p class="small">Your file never leaves your computer: everything runs in your browser. <a href="#" id="example">Download an example file</a></p>
+    <p id="status" class="small" role="status"></p>
+  </div>
+  <div id="work" hidden>
+    <section class="box"><h2>1. Columns</h2><div id="mapping"></div></section>
+    <section class="box"><h2>2. Your account (the payer)</h2>
+      <div class="grid">
+        <label class="f"><span>Account holder name *</span><input type="text" id="d_name" autocomplete="organization" maxlength="140"></label>
+        <label class="f"><span>Your IBAN *</span><input type="text" id="d_iban" placeholder="BE.. .... .... ...." maxlength="42"></label>
+        <label class="f"><span>Your bank&#x27;s BIC (optional)</span><input type="text" id="d_bic" maxlength="11"></label>
+        <label class="f"><span>Execution date *</span><input type="date" id="d_date"></label>
+        <label class="f"><span>File format</span><select id="d_ver"><option value="09">pain.001.001.09 (current, recommended)</option><option value="03">pain.001.001.03 (older bank software)</option></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="d_batch" checked> One line on my statement for the whole batch (batch booking)</label>
+    </section>
+    <section class="box"><h2>3. Check and download</h2>
+      <div id="result"></div>
+      <label class="chk" id="skipbox" hidden><input type="checkbox" id="skip"> Leave out the lines with errors (they are not paid)</label>
+      <button class="btn" id="dl" disabled>Download the SEPA file (XML)</button> <span class="small" id="dl_hint"></span>
+    </section>
+    <section class="box" id="done" hidden><p id="done_text"></p><p class="small">Upload it in your bank&#x27;s online banking (the payment file or batch import menu), check that the bank shows the same count and total, then sign. The bank checks the file again before anything is paid.</p></section>
+  </div>
+  <div class="extra"><p>Belfius follows the Febelfin pain.001.001.09 standard (its 2023 guide) and still lists version 03. It works out the beneficiary&#x27;s BIC from the IBAN itself, so the BIC column can stay empty.</p><p>Belfius also has its own Excel/CSV template, only on request and with names cut at 26 characters; this page has no such limit and needs no request.</p><p>Not affiliated with Belfius. Bank menus change: if a step differs, look for &quot;payment files&quot; or &quot;upload&quot;.</p></div>
+  <h2>How to upload the file in Belfius</h2>
+  <ol><li>Log in to Belfius Direct Net (Business) and open the payment file upload.</li><li>Click Browse, select the XML downloaded here, then Upload.</li><li>Sign it under Operations › Payment files › To sign. Unsigned files are deleted after 30 days.</li></ol>
+  <h2>Questions</h2>
+  <details><summary>Which banks accept this file?</summary><p>pain.001 is the ISO 20022 standard for SEPA credit transfers that every bank in the SEPA zone accepts for file upload, usually in the business online banking or the batch payment menu. Most banks take pain.001.001.09; if yours shows an error about the version, download the file again in pain.001.001.03. In Belgium, see the pages for KBC, BNP Paribas Fortis, Belfius and ING below.</p></details>
+  <details><summary>Is my data uploaded anywhere?</summary><p>No. The page reads the spreadsheet and writes the XML in your browser, in JavaScript. Nothing is sent to a server, nothing is stored. Once the page is loaded it even works offline.</p></details>
+  <details><summary>What is checked?</summary><p>Each IBAN (length for its country and the check digits; for Belgian accounts also the national check), the BIC format, the Belgian structured communication (+++123/4567/89002+++, mod 97) and the RF creditor reference, the amounts (positive, at most 2 decimals; 1.234,56 and 1,234.56 are both read), your own IBAN and an execution date that is not in the past. Duplicate lines are flagged. Lines with an error are not put in the file unless you leave them out on purpose.</p></details>
+  <details><summary>How do I put a structured communication (OGM / VCS) or an RF reference?</summary><p>Put it in the reference column as it is printed on the invoice: +++090/9337/55493+++, ***090/9337/55493*** or RF18 5390 0754 7034. It is recognised, checked and written as a structured reference, so the supplier&#x27;s accounting matches the payment automatically. Any other text becomes a free communication (max 140 characters).</p></details>
+  <details><summary>What happens to accents and special characters?</summary><p>SEPA files may only carry basic Latin letters, digits and / - ? : ( ) . , &#x27; +. Accents are removed (é → e, ß → ss), &amp; becomes +, and other signs are replaced. Lines that were changed are marked so you can check them.</p></details>
+  <details><summary>Can I also collect money by direct debit (pain.008)?</summary><p>Not yet. This page makes credit transfers (you pay others). Direct debit files for membership fees, with a mandate list, are planned.</p></details>
+  <details><summary>Is there a limit on the number of payments?</summary><p>The page has none: thousands of lines take a second. Your bank may limit the size of one file; split the sheet if it does. The total and the count are written in the file, and your bank compares them before you sign.</p></details>
+  <footer><nav class="guides" aria-label="Guides"><strong>Guides:</strong> <a href="../">Excel to SEPA converter</a> · <a href="../csv-to-sepa-xml/">Convert CSV to SEPA XML (pain.001)</a> · <a href="../bulk-payment-file/">Make a bulk payment file from Excel</a> · <a href="../belgian-structured-communication/">Belgian structured communication (+++…+++): check and pay in bulk</a> · <a href="../pain-001-xml-generator/">pain.001 XML generator (ISO 20022, versions 09 and 03)</a> · <a href="../kbc-sepa-payment-file/">Upload a batch of payments to KBC: from Excel to SEPA XML</a> · <a href="../bnp-paribas-fortis-sepa-file/">Upload a batch of payments to BNP Paribas Fortis: from Excel to SEPA XML</a> · <a href="../belfius-sepa-payment-file/" aria-current="page">Upload a batch of payments to Belfius: from Excel to SEPA XML</a> · <a href="../ing-sepa-payment-file/">Upload a batch of payments to ING: from Excel to SEPA XML</a></nav><p>Free and open source. Not affiliated with any bank. Check the count and the total in your bank before you sign. <a href="https://github.com/ArvtekEarn/sepa-convert">Source code</a></p></footer>
+</main>
+<script>window.T = {"lang": "en", "path": "belfius-sepa-payment-file/", "brand": "Excel → SEPA XML", "title": "Belfius SEPA payment file from Excel – upload a batch in Belfius Direct Net", "desc": "Make a SEPA payment file (pain.001 XML) from your Excel or CSV list and upload it in Belfius Belfius Direct Net. IBANs and structured communications checked, free, nothing uploaded here.", "h1": "Upload a batch of payments to Belfius: from Excel to SEPA XML", "lead": "Belfius takes payment batches as an ISO 20022 pain.001 XML file in Belfius Direct Net. Drop your spreadsheet here, check every line, download the file, and upload it to Belfius: one signature instead of typing each transfer.", "drop": "Drop an Excel (.xlsx) or CSV file here", "or": "or", "pick": "Choose a file", "private": "Your file never leaves your computer: everything runs in your browser.", "example": "Download an example file", "working": "Reading…", "err_bad": "Could not read this file. Save it as .xlsx or .csv and try again.", "err_xls": "This is an old Excel 97–2003 file (.xls). In Excel, use File › Save as › Excel workbook (.xlsx) or CSV, then drop it here.", "err_not_xlsx": "Could not read this file as Excel. Save it as .xlsx or .csv (LibreOffice and Numbers can too) and try again.", "err_empty": "This file has no data.", "rows_n": "rows", "sheet": "Sheet", "has_header": "The first row has the column names", "none": "(none)", "f_name": "Beneficiary name", "f_iban": "IBAN", "f_bic": "BIC (optional)", "f_amount": "Amount (EUR)", "f_ref": "Reference or communication", "f_e2e": "Your payment ID (optional)", "map_h": "1. Columns", "map_missing": "Choose the column for:", "debtor_h": "2. Your account (the payer)", "d_name": "Account holder name", "d_iban": "Your IBAN", "d_bic": "Your bank's BIC (optional)", "d_date": "Execution date", "d_ver": "File format", "ver09": "pain.001.001.09 (current, recommended)", "ver03": "pain.001.001.03 (older bank software)", "d_batch": "One line on my statement for the whole batch (batch booking)", "check_h": "3. Check and download", "skip": "Leave out the lines with errors (they are not paid)", "dl": "Download the SEPA file (XML)", "dl_hint": "Fix the errors above first.", "payments": "payments", "total": "total", "with_errors": "lines with errors", "c_line": "Line", "c_check": "Check", "r_ogm": "structured", "r_rf": "RF", "r_text": "free text", "done": "{file} is ready: {n} payments, {total}, to be executed on {date}.", "done_skipped": "{n} lines with errors were left out.", "after": "Upload it in your bank's online banking (the payment file or batch import menu), check that the bank shows the same count and total, then sign. The bank checks the file again before anything is paid.", "ex_head": "Name;IBAN;Amount;Communication", "ex_rows": ["Jan Peeters;BE71 0961 2345 6769;125,00;+++090/9337/55493+++", "Marie Dubois;FR14 2004 1010 0505 0001 3M02 606;40,50;Refund summer camp", "Anna Schmidt;DE89 3704 0044 0532 0130 00;15,00;RF18 5390 0754 7034"], "ex_file": "sepa-example.csv", "e_name_empty": "Name missing", "e_chars": "Accents and special characters replaced (SEPA character set)", "e_name_cut": "Name cut to 70 characters", "e_iban_empty": "IBAN missing", "e_iban_chars": "IBAN has invalid characters", "e_iban_country": "Unknown country code in IBAN", "e_iban_length": "IBAN has the wrong length for its country", "e_iban_checksum": "IBAN check digits are wrong (typo?)", "e_iban_be_national": "Belgian account number check fails (typo?)", "e_iban_not_sepa": "Country outside the SEPA zone", "e_bic": "BIC is not valid (8 or 11 characters)", "e_bic_country": "BIC country differs from the IBAN country", "e_amount_amount": "Amount missing or not a number", "e_amount_decimals": "Amount has more than 2 decimals, or an unclear thousands separator", "e_amount_negative": "Negative amount", "e_amount_zero": "Amount is zero", "e_amount_too_big": "Amount above 999,999,999.99", "e_ogm": "Structured communication: check digits are wrong", "e_rf": "RF creditor reference: check digits are wrong", "e_ref_cut": "Communication cut to 140 characters", "e_e2e": "Payment ID has no usable characters", "e_duplicate": "Same IBAN, amount and reference as an earlier line", "e_debtor_name": "Enter the account holder name", "e_debtor_iban": "Your IBAN is not valid", "e_debtor_iban_not_sepa": "Your IBAN is outside the SEPA zone", "e_debtor_bic": "Your BIC is not valid", "e_date": "Enter the execution date", "e_date_past": "The execution date is in the past", "e_date_weekend": "That date is a weekend: the bank will execute on the next banking day", "how_h": "How to upload the file in Belfius", "how_1": "Put your payments in Excel, Google Sheets, LibreOffice or Numbers: one line per payment with the name, the IBAN, the amount and the reference. Save as .xlsx or .csv.", "how_2": "Drop the file here. Columns are recognised in English, French, Dutch and German; correct them if needed. Enter your own account and the execution date.", "how_3": "Check the list, the count and the total, then download the XML and upload it in your bank's online banking. You sign the batch once instead of typing every transfer.", "faq_h": "Questions", "q1": "Which banks accept this file?", "a1": "pain.001 is the ISO 20022 standard for SEPA credit transfers that every bank in the SEPA zone accepts for file upload, usually in the business online banking or the batch payment menu. Most banks take pain.001.001.09; if yours shows an error about the version, download the file again in pain.001.001.03. In Belgium, see the pages for KBC, BNP Paribas Fortis, Belfius and ING below.", "q2": "Is my data uploaded anywhere?", "a2": "No. The page reads the spreadsheet and writes the XML in your browser, in JavaScript. Nothing is sent to a server, nothing is stored. Once the page is loaded it even works offline.", "q3": "What is checked?", "a3": "Each IBAN (length for its country and the check digits; for Belgian accounts also the national check), the BIC format, the Belgian structured communication (+++123/4567/89002+++, mod 97) and the RF creditor reference, the amounts (positive, at most 2 decimals; 1.234,56 and 1,234.56 are both read), your own IBAN and an execution date that is not in the past. Duplicate lines are flagged. Lines with an error are not put in the file unless you leave them out on purpose.", "q4": "How do I put a structured communication (OGM / VCS) or an RF reference?", "a4": "Put it in the reference column as it is printed on the invoice: +++090/9337/55493+++, ***090/9337/55493*** or RF18 5390 0754 7034. It is recognised, checked and written as a structured reference, so the supplier's accounting matches the payment automatically. Any other text becomes a free communication (max 140 characters).", "q5": "What happens to accents and special characters?", "a5": "SEPA files may only carry basic Latin letters, digits and / - ? : ( ) . , ' +. Accents are removed (é → e, ß → ss), & becomes +, and other signs are replaced. Lines that were changed are marked so you can check them.", "q6": "Can I also collect money by direct debit (pain.008)?", "a6": "Not yet. This page makes credit transfers (you pay others). Direct debit files for membership fees, with a mandate list, are planned.", "q7": "Is there a limit on the number of payments?", "a7": "The page has none: thousands of lines take a second. Your bank may limit the size of one file; split the sheet if it does. The total and the count are written in the file, and your bank compares them before you sign.", "foot": "Free and open source. Not affiliated with any bank. Check the count and the total in your bank before you sign.", "src": "Source code", "e_non_eea": "Outside the EEA: your bank may need your postal address for this payment", "e_date_far": "The execution date is more than one year ahead", "home_path": ""};</script>
+<script type="module" src="../app.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Upload a batch of payments to Belfius: from Excel to SEPA XML", "url": "https://arvtekearn.github.io/sepa-convert/belfius-sepa-payment-file/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Make a SEPA payment file (pain.001 XML) from your Excel or CSV list and upload it in Belfius Belfius Direct Net. IBANs and structured communications checked, free, nothing uploaded here."}</script>
+</body>
+</html>

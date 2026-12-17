@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BNP Paribas Fortis betaalbestand uit Excel – groepsbetaling opladen in Easy Banking Business</title>
+<meta name="description" content="Maak een SEPA-betaalbestand (XML pain.001) uit uw Excel- of CSV-lijst en laad het op in BNP Paribas Fortis Easy Banking Business. IBAN&#x27;s en gestructureerde mededelingen gecontroleerd, gratis, hier wordt niets verstuurd.">
+<link rel="canonical" href="https://arvtekearn.github.io/sepa-convert/nl/bnp-paribas-fortis-betaalbestand/">
+<link rel="alternate" hreflang="en" href="https://arvtekearn.github.io/sepa-convert/bnp-paribas-fortis-sepa-file/">
+<link rel="alternate" hreflang="fr" href="https://arvtekearn.github.io/sepa-convert/fr/fichier-sepa-bnp-paribas-fortis/">
+<link rel="alternate" hreflang="nl" href="https://arvtekearn.github.io/sepa-convert/nl/bnp-paribas-fortis-betaalbestand/">
+<link rel="alternate" hreflang="x-default" href="https://arvtekearn.github.io/sepa-convert/bnp-paribas-fortis-sepa-file/">
+<style>
+  :root { --fg:#1d1d1f; --bg:#fff; --mute:#666; --line:#ddd; --acc:#1f5fa8; --ok:#1e8449; --warn:#b9770e; --card:#f7f7f8; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#eee; --bg:#151517; --mute:#aaa; --line:#333; --acc:#6aa8ff; --card:#1f1f22; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 820px; margin: 0 auto; padding: 20px 18px 60px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  header nav a { margin-left: 8px; color: var(--mute); text-decoration: none; font-size: .9rem; }
+  header nav a[aria-current] { color: var(--fg); font-weight: 600; }
+  h1 { font-size: 1.6rem; line-height:1.25; margin: 18px 0 6px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  p.lead { color: var(--mute); margin-top: 0; }
+  #drop { border: 2px dashed var(--line); border-radius: 14px; padding: 28px 18px; text-align: center; margin: 18px 0 8px; }
+  #drop.over { border-color: var(--acc); }
+  .btn { display:inline-block; background: var(--acc); color:#fff; border:0; border-radius: 10px; padding: 9px 15px; cursor:pointer; margin: 4px; font: inherit; text-decoration:none; }
+  .btn.alt { background: transparent; color: var(--acc); border: 1px solid var(--acc); }
+  .small { font-size: .9rem; color: var(--mute); }
+  .file { border:1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 12px 0; background: var(--card); }
+  .file h3 { margin: 0 0 4px; font-size: 1rem; word-break: break-all; }
+  .pv { display:flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+  .pv figure { margin:0; flex: 1 1 240px; }
+  .pv figcaption { font-size: .8rem; color: var(--mute); }
+  .pv canvas, .pv img { width: 100%; height: 280px; object-fit: contain; background:#fff; border:1px solid var(--line); border-radius: 8px; }
+  .err { color: #c0392b; } .warn { color: var(--warn); }
+  details { border-top: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  footer { margin-top: 40px; font-size: .85rem; color: var(--mute); }
+  .layers { font-size:.85rem; color: var(--mute); max-height: 160px; overflow:auto; margin: 6px 0; }
+  progress { width: 100%; }
+  a.brand { color: inherit; text-decoration: none; }
+  nav.guides { line-height: 1.9; }
+  nav.guides a { color: var(--mute); }
+  ul.notes { font-size: .9rem; margin: 6px 0; padding-left: 20px; }
+  .f { display:flex; flex-direction:column; gap:2px; font-size:.9rem; }
+  .f span { color: var(--mute); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 14px; margin: 10px 0; }
+  input[type=text], input[type=date], select { font: inherit; padding: 7px 9px; border:1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  .chk { display:block; margin: 8px 0; font-size:.95rem; }
+  .box { border:1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 14px 0; background: var(--card); }
+  .box h2 { margin-top: 2px; }
+  .tablewrap { overflow:auto; max-height: 460px; border:1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: var(--card); }
+  td.num { text-align: right; white-space: nowrap; } td.mono { font-family: ui-monospace, monospace; white-space: nowrap; }
+  tr.bad td { background: rgba(192,57,43,.07); }
+  .sum { font-size: 1.05rem; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  #done { border-color: var(--ok); }
+  .extra p { margin: 8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="../../nl/"><strong>Excel → SEPA-bestand</strong></a>
+    <nav><a href="../../bnp-paribas-fortis-sepa-file/" hreflang="en">EN</a> <a href="../../fr/fichier-sepa-bnp-paribas-fortis/" hreflang="fr">FR</a> <a href="../../nl/bnp-paribas-fortis-betaalbestand/" aria-current="page" hreflang="nl">NL</a></nav>
+  </header>
+  <h1>Groepsbetaling bij BNP Paribas Fortis: van Excel naar SEPA XML</h1>
+  <p class="lead">BNP Paribas Fortis aanvaardt reeksen betalingen als ISO 20022 pain.001 XML-bestand in Easy Banking Business. Sleep uw rekenblad hierheen, controleer elke rij, download het bestand en laad het op bij BNP Paribas Fortis: één handtekening in plaats van elke overschrijving in te typen.</p>
+  <div id="drop">
+    <p><strong>Sleep een Excel- (.xlsx) of CSV-bestand hierheen</strong></p>
+    <p class="small">of</p>
+    <label class="btn">Kies een bestand<input id="pick" type="file" accept=".xlsx,.xlsm,.csv,.txt" hidden></label>
+    <p class="small">Uw bestand verlaat nooit uw computer: alles gebeurt in uw browser. <a href="#" id="example">Download een voorbeeldbestand</a></p>
+    <p id="status" class="small" role="status"></p>
+  </div>
+  <div id="work" hidden>
+    <section class="box"><h2>1. Kolommen</h2><div id="mapping"></div></section>
+    <section class="box"><h2>2. Uw rekening (de betaler)</h2>
+      <div class="grid">
+        <label class="f"><span>Naam rekeninghouder *</span><input type="text" id="d_name" autocomplete="organization" maxlength="140"></label>
+        <label class="f"><span>Uw IBAN *</span><input type="text" id="d_iban" placeholder="BE.. .... .... ...." maxlength="42"></label>
+        <label class="f"><span>BIC van uw bank (optioneel)</span><input type="text" id="d_bic" maxlength="11"></label>
+        <label class="f"><span>Uitvoeringsdatum *</span><input type="date" id="d_date"></label>
+        <label class="f"><span>Bestandsformaat</span><select id="d_ver"><option value="09">pain.001.001.09 (huidig, aanbevolen)</option><option value="03">pain.001.001.03 (oudere banksoftware)</option></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="d_batch" checked> Eén lijn op mijn uittreksel voor de hele reeks (batch booking)</label>
+    </section>
+    <section class="box"><h2>3. Controleren en downloaden</h2>
+      <div id="result"></div>
+      <label class="chk" id="skipbox" hidden><input type="checkbox" id="skip"> Rijen met fouten weglaten (die worden niet betaald)</label>
+      <button class="btn" id="dl" disabled>Download het SEPA-bestand (XML)</button> <span class="small" id="dl_hint"></span>
+    </section>
+    <section class="box" id="done" hidden><p id="done_text"></p><p class="small">Laad het op in uw onlinebankieren (menu betaalbestanden of bestanden opladen), controleer dat de bank hetzelfde aantal en totaal toont, en teken dan. De bank controleert het bestand nog eens voor er iets betaald wordt.</p></section>
+  </div>
+  <div class="extra"><p>Easy Banking Business laat toe overschrijvingsbestanden te importeren in de module Betalingen; de juiste menunamen kunnen verschillen in uw versie. Gebruik pain.001.001.09 (de standaard hier). We konden geen bestandsimport bevestigen in Easy Banking Web voor privérekeningen. Dezelfde stappen gelden voor zakelijke klanten van Fintro.</p><p>Sinds 15 november 2026 vraagt BNP Paribas Fortis gestructureerde of hybride adressen wanneer een adres wordt meegegeven. Deze pagina schrijft geen adressen, wat volstaat voor SEPA-betalingen binnen de EER.</p><p>Geen band met BNP Paribas Fortis. Bankmenu&#x27;s veranderen: wijkt een stap af, zoek dan naar « betaalbestanden » of « opladen ».</p></div>
+  <h2>Zo laadt u het bestand op bij BNP Paribas Fortis</h2>
+  <ol><li>Meld u aan op Easy Banking Business.</li><li>Kies in de module Betalingen het importeren van overschrijvingsbestanden en selecteer de XML die u hier downloadde.</li><li>Controleer het aantal en het totaal, en teken de reeks.</li></ol>
+  <h2>Vragen</h2>
+  <details><summary>Welke banken aanvaarden dit bestand?</summary><p>pain.001 is de ISO 20022-standaard voor SEPA-overschrijvingen die banken in de SEPA-zone aanvaarden om op te laden, meestal in het onlinebankieren voor ondernemingen of het menu voor groepsbetalingen. De meeste nemen pain.001.001.09; meldt uw bank een fout over de versie, download het bestand dan opnieuw in pain.001.001.03. Voor België: zie de pagina&#x27;s voor KBC, BNP Paribas Fortis, Belfius en ING hieronder.</p></details>
+  <details><summary>Worden mijn gegevens ergens naartoe gestuurd?</summary><p>Nee. De pagina leest het rekenblad en schrijft de XML in uw browser, in JavaScript. Er wordt niets naar een server gestuurd en niets bewaard. Eens de pagina geladen is, werkt ze zelfs offline.</p></details>
+  <details><summary>Wat wordt er gecontroleerd?</summary><p>Elke IBAN (lengte per land en controlecijfers; voor Belgische rekeningen ook de nationale controle), het formaat van de BIC, de Belgische gestructureerde mededeling (+++123/4567/89002+++, modulo 97) en de RF-referentie, de bedragen (positief, hoogstens 2 decimalen; 1.234,56 en 1,234.56 worden allebei gelezen), uw eigen IBAN en een uitvoeringsdatum die niet voorbij is. Dubbele rijen worden gemeld. Een rij met een fout komt niet in het bestand, tenzij u ze bewust weglaat.</p></details>
+  <details><summary>Hoe geef ik een gestructureerde mededeling (OGM) of RF-referentie op?</summary><p>Zet ze in de kolom mededeling zoals ze op de factuur staat: +++090/9337/55493+++, ***090/9337/55493*** of RF18 5390 0754 7034. Ze wordt herkend, gecontroleerd en als gestructureerde referentie geschreven, zodat de boekhouding van de leverancier de betaling automatisch koppelt. Elke andere tekst wordt een vrije mededeling (hoogstens 140 tekens).</p></details>
+  <details><summary>Wat gebeurt er met accenten en speciale tekens?</summary><p>SEPA-bestanden mogen alleen gewone Latijnse letters, cijfers en / - ? : ( ) . , &#x27; + bevatten. Accenten worden weggelaten (é → e, ß → ss), &amp; wordt +, andere tekens worden vervangen. Gewijzigde rijen worden gemeld zodat u ze kunt nakijken.</p></details>
+  <details><summary>Kan ik ook innen via domiciliëring (pain.008)?</summary><p>Nog niet. Deze pagina maakt overschrijvingen (u betaalt anderen). Domiciliëringsbestanden voor lidgelden, met een lijst van mandaten, zijn gepland.</p></details>
+  <details><summary>Is er een limiet op het aantal betalingen?</summary><p>Niet in de pagina: duizenden rijen duren een seconde. Uw bank kan de grootte van één bestand beperken; splits dan het rekenblad. Het totaal en het aantal staan in het bestand, en de bank vergelijkt ze voor u tekent.</p></details>
+  <footer><nav class="guides" aria-label="Handleidingen"><strong>Handleidingen:</strong> <a href="../../nl/">Excel naar SEPA-converter</a> · <a href="../../nl/csv-naar-sepa-xml/">CSV omzetten naar SEPA XML (pain.001)</a> · <a href="../../nl/groepsbetaling/">Een groepsbetaling maken vanuit Excel</a> · <a href="../../nl/gestructureerde-mededeling/">Gestructureerde mededeling (+++…+++): controleren en in bulk betalen</a> · <a href="../../nl/kbc-betaalbestand/">Groepsbetaling bij KBC: van Excel naar SEPA XML</a> · <a href="../../nl/bnp-paribas-fortis-betaalbestand/" aria-current="page">Groepsbetaling bij BNP Paribas Fortis: van Excel naar SEPA XML</a> · <a href="../../nl/belfius-betaalbestand/">Groepsbetaling bij Belfius: van Excel naar SEPA XML</a> · <a href="../../nl/ing-betaalbestand/">Groepsbetaling bij ING: van Excel naar SEPA XML</a></nav><p>Gratis en open source. Geen band met een bank. Controleer het aantal en het totaal in uw bank voor u tekent. <a href="https://github.com/ArvtekEarn/sepa-convert">Broncode</a></p></footer>
+</main>
+<script>window.T = {"lang": "nl", "path": "nl/bnp-paribas-fortis-betaalbestand/", "brand": "Excel → SEPA-bestand", "title": "BNP Paribas Fortis betaalbestand uit Excel – groepsbetaling opladen in Easy Banking Business", "desc": "Maak een SEPA-betaalbestand (XML pain.001) uit uw Excel- of CSV-lijst en laad het op in BNP Paribas Fortis Easy Banking Business. IBAN's en gestructureerde mededelingen gecontroleerd, gratis, hier wordt niets verstuurd.", "h1": "Groepsbetaling bij BNP Paribas Fortis: van Excel naar SEPA XML", "lead": "BNP Paribas Fortis aanvaardt reeksen betalingen als ISO 20022 pain.001 XML-bestand in Easy Banking Business. Sleep uw rekenblad hierheen, controleer elke rij, download het bestand en laad het op bij BNP Paribas Fortis: één handtekening in plaats van elke overschrijving in te typen.", "drop": "Sleep een Excel- (.xlsx) of CSV-bestand hierheen", "or": "of", "pick": "Kies een bestand", "private": "Uw bestand verlaat nooit uw computer: alles gebeurt in uw browser.", "example": "Download een voorbeeldbestand", "working": "Bezig met lezen…", "err_bad": "Dit bestand kan niet gelezen worden. Sla het op als .xlsx of .csv en probeer opnieuw.", "err_xls": "Dit is een oud Excel 97–2003-bestand (.xls). In Excel: Bestand › Opslaan als › Excel-werkmap (.xlsx) of CSV, en sleep het dan hierheen.", "err_not_xlsx": "Dit bestand kan niet als Excel gelezen worden. Sla het op als .xlsx of .csv (ook LibreOffice en Numbers kunnen dat) en probeer opnieuw.", "err_empty": "Dit bestand bevat geen gegevens.", "rows_n": "rijen", "sheet": "Werkblad", "has_header": "De eerste rij bevat de kolomnamen", "none": "(geen)", "f_name": "Naam begunstigde", "f_iban": "IBAN", "f_bic": "BIC (optioneel)", "f_amount": "Bedrag (EUR)", "f_ref": "Mededeling of referentie", "f_e2e": "Uw betalingskenmerk (optioneel)", "map_h": "1. Kolommen", "map_missing": "Kies de kolom voor:", "debtor_h": "2. Uw rekening (de betaler)", "d_name": "Naam rekeninghouder", "d_iban": "Uw IBAN", "d_bic": "BIC van uw bank (optioneel)", "d_date": "Uitvoeringsdatum", "d_ver": "Bestandsformaat", "ver09": "pain.001.001.09 (huidig, aanbevolen)", "ver03": "pain.001.001.03 (oudere banksoftware)", "d_batch": "Eén lijn op mijn uittreksel voor de hele reeks (batch booking)", "check_h": "3. Controleren en downloaden", "skip": "Rijen met fouten weglaten (die worden niet betaald)", "dl": "Download het SEPA-bestand (XML)", "dl_hint": "Verbeter eerst de fouten hierboven.", "payments": "betalingen", "total": "totaal", "with_errors": "rijen met fouten", "c_line": "Rij", "c_check": "Controle", "r_ogm": "gestructureerd", "r_rf": "RF", "r_text": "vrij", "done": "{file} is klaar: {n} betalingen, {total}, uit te voeren op {date}.", "done_skipped": "{n} rijen met fouten zijn weggelaten.", "after": "Laad het op in uw onlinebankieren (menu betaalbestanden of bestanden opladen), controleer dat de bank hetzelfde aantal en totaal toont, en teken dan. De bank controleert het bestand nog eens voor er iets betaald wordt.", "ex_head": "Naam;IBAN;Bedrag;Mededeling", "ex_rows": ["Jan Peeters;BE71 0961 2345 6769;125,00;+++090/9337/55493+++", "Marie Dubois;FR14 2004 1010 0505 0001 3M02 606;40,50;Terugbetaling kamp", "Anna Schmidt;DE89 3704 0044 0532 0130 00;15,00;RF18 5390 0754 7034"], "ex_file": "voorbeeld-sepa.csv", "e_name_empty": "Naam ontbreekt", "e_chars": "Accenten en speciale tekens vervangen (SEPA-tekenset)", "e_name_cut": "Naam ingekort tot 70 tekens", "e_iban_empty": "IBAN ontbreekt", "e_iban_chars": "IBAN bevat ongeldige tekens", "e_iban_country": "Onbekende landcode in IBAN", "e_iban_length": "IBAN heeft de verkeerde lengte voor dit land", "e_iban_checksum": "Controlecijfers van de IBAN kloppen niet (tikfout?)", "e_iban_be_national": "Controle van het Belgische rekeningnummer klopt niet (tikfout?)", "e_iban_not_sepa": "Land buiten de SEPA-zone", "e_bic": "BIC is ongeldig (8 of 11 tekens)", "e_bic_country": "Land van de BIC verschilt van dat van de IBAN", "e_amount_amount": "Bedrag ontbreekt of is geen getal", "e_amount_decimals": "Bedrag met meer dan 2 decimalen, of onduidelijk duizendtalteken", "e_amount_negative": "Negatief bedrag", "e_amount_zero": "Bedrag is nul", "e_amount_too_big": "Bedrag hoger dan 999.999.999,99", "e_ogm": "Gestructureerde mededeling: controlecijfers kloppen niet", "e_rf": "RF-referentie: controlecijfers kloppen niet", "e_ref_cut": "Mededeling ingekort tot 140 tekens", "e_e2e": "Betalingskenmerk zonder bruikbare tekens", "e_duplicate": "Zelfde IBAN, bedrag en mededeling als een eerdere rij", "e_debtor_name": "Vul de naam van de rekeninghouder in", "e_debtor_iban": "Uw IBAN is ongeldig", "e_debtor_iban_not_sepa": "Uw IBAN ligt buiten de SEPA-zone", "e_debtor_bic": "Uw BIC is ongeldig", "e_date": "Vul de uitvoeringsdatum in", "e_date_past": "De uitvoeringsdatum ligt in het verleden", "e_date_weekend": "Die datum valt in het weekend: de bank voert uit op de volgende bankwerkdag", "how_h": "Zo laadt u het bestand op bij BNP Paribas Fortis", "how_1": "Zet uw betalingen in Excel, Google Sheets, LibreOffice of Numbers: één rij per betaling met naam, IBAN, bedrag en mededeling. Sla op als .xlsx of .csv.", "how_2": "Sleep het bestand hierheen. Kolommen worden herkend in het Nederlands, Frans, Engels en Duits; pas ze aan indien nodig. Vul uw eigen rekening en de uitvoeringsdatum in.", "how_3": "Controleer de lijst, het aantal en het totaal, download dan de XML en laad hem op in uw onlinebankieren. U tekent de reeks één keer in plaats van elke overschrijving in te typen.", "faq_h": "Vragen", "q1": "Welke banken aanvaarden dit bestand?", "a1": "pain.001 is de ISO 20022-standaard voor SEPA-overschrijvingen die banken in de SEPA-zone aanvaarden om op te laden, meestal in het onlinebankieren voor ondernemingen of het menu voor groepsbetalingen. De meeste nemen pain.001.001.09; meldt uw bank een fout over de versie, download het bestand dan opnieuw in pain.001.001.03. Voor België: zie de pagina's voor KBC, BNP Paribas Fortis, Belfius en ING hieronder.", "q2": "Worden mijn gegevens ergens naartoe gestuurd?", "a2": "Nee. De pagina leest het rekenblad en schrijft de XML in uw browser, in JavaScript. Er wordt niets naar een server gestuurd en niets bewaard. Eens de pagina geladen is, werkt ze zelfs offline.", "q3": "Wat wordt er gecontroleerd?", "a3": "Elke IBAN (lengte per land en controlecijfers; voor Belgische rekeningen ook de nationale controle), het formaat van de BIC, de Belgische gestructureerde mededeling (+++123/4567/89002+++, modulo 97) en de RF-referentie, de bedragen (positief, hoogstens 2 decimalen; 1.234,56 en 1,234.56 worden allebei gelezen), uw eigen IBAN en een uitvoeringsdatum die niet voorbij is. Dubbele rijen worden gemeld. Een rij met een fout komt niet in het bestand, tenzij u ze bewust weglaat.", "q4": "Hoe geef ik een gestructureerde mededeling (OGM) of RF-referentie op?", "a4": "Zet ze in de kolom mededeling zoals ze op de factuur staat: +++090/9337/55493+++, ***090/9337/55493*** of RF18 5390 0754 7034. Ze wordt herkend, gecontroleerd en als gestructureerde referentie geschreven, zodat de boekhouding van de leverancier de betaling automatisch koppelt. Elke andere tekst wordt een vrije mededeling (hoogstens 140 tekens).", "q5": "Wat gebeurt er met accenten en speciale tekens?", "a5": "SEPA-bestanden mogen alleen gewone Latijnse letters, cijfers en / - ? : ( ) . , ' + bevatten. Accenten worden weggelaten (é → e, ß → ss), & wordt +, andere tekens worden vervangen. Gewijzigde rijen worden gemeld zodat u ze kunt nakijken.", "q6": "Kan ik ook innen via domiciliëring (pain.008)?", "a6": "Nog niet. Deze pagina maakt overschrijvingen (u betaalt anderen). Domiciliëringsbestanden voor lidgelden, met een lijst van mandaten, zijn gepland.", "q7": "Is er een limiet op het aantal betalingen?", "a7": "Niet in de pagina: duizenden rijen duren een seconde. Uw bank kan de grootte van één bestand beperken; splits dan het rekenblad. Het totaal en het aantal staan in het bestand, en de bank vergelijkt ze voor u tekent.", "foot": "Gratis en open source. Geen band met een bank. Controleer het aantal en het totaal in uw bank voor u tekent.", "src": "Broncode", "e_non_eea": "Buiten de EER: uw bank kan uw postadres vragen voor deze betaling", "e_date_far": "De uitvoeringsdatum ligt meer dan een jaar vooruit", "home_path": "nl/"};</script>
+<script type="module" src="../../app.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Groepsbetaling bij BNP Paribas Fortis: van Excel naar SEPA XML", "url": "https://arvtekearn.github.io/sepa-convert/nl/bnp-paribas-fortis-betaalbestand/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "nl", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Maak een SEPA-betaalbestand (XML pain.001) uit uw Excel- of CSV-lijst en laad het op in BNP Paribas Fortis Easy Banking Business. IBAN's en gestructureerde mededelingen gecontroleerd, gratis, hier wordt niets verstuurd."}</script>
+</body>
+</html>
