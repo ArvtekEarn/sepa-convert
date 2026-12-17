@@ -11,6 +11,6 @@ uploaded; plain JavaScript, no dependency. Pages in EN, FR, NL.
   the official ISO 20022 schemas in `tests/xsd/`, SEO check, headless Chromium e2e. CI: `.github/workflows/test.yml`.
 - Code: `lib/sheet.js` xlsx/csv reader, `lib/check.js` IBAN/BIC/OGM/RF/amount/charset, `lib/pain.js` column guessing,
   line checks and XML writer, `lib/zip.js` from clip-convert, `web/app.js` the page.
-- Bank notes (KBC, BNP Paribas Fortis, Belfius, ING, Febelfin): `BANKS.md`. Scope, kill rule, Pro path: `SPEC.md`.
+- Bank notes (KBC, BNP Paribas Fortis, Belfius, ING, Febelfin): `BANKS.md`.
 
 Not affiliated with any bank. Check the count and the total in your bank before you sign. MIT licence.
