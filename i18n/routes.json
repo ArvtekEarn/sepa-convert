@@ -1,0 +1,411 @@
+{
+ "_ui": {
+  "en": {
+   "guides": "Guides",
+   "home": "Excel to SEPA converter"
+  },
+  "fr": {
+   "guides": "Guides",
+   "home": "Convertisseur Excel vers SEPA"
+  },
+  "nl": {
+   "guides": "Handleidingen",
+   "home": "Excel naar SEPA-converter"
+  }
+ },
+ "csv": {
+  "en": {
+   "slug": "csv-to-sepa-xml",
+   "title": "CSV to SEPA XML converter – pain.001 credit transfer file from CSV, free",
+   "desc": "Convert a CSV file of payments (comma, semicolon or tab, any Excel export) to a SEPA credit transfer XML (pain.001.001.09 or .03). IBANs and references checked, in your browser.",
+   "h1": "Convert CSV to SEPA XML (pain.001)",
+   "lead": "Drop a CSV export from your accounting software, Excel, Google Sheets or your club's member list. The separator (comma, semicolon, tab) and the encoding (UTF-8 or Windows) are detected, the columns are recognised, and you download a pain.001 file your bank accepts. Nothing is uploaded.",
+   "how_h": "How to convert a CSV to a SEPA XML file",
+   "steps": [
+    "Export or save your list as CSV: one line per payment, with name, IBAN, amount and communication. Column names in any language, or none at all.",
+    "Drop the CSV above. Check the columns the page chose, enter your account and the execution date.",
+    "Fix the lines marked in red (wrong IBAN, wrong structured communication, unclear amount), check the count and total, and download the XML."
+   ],
+   "extra": [
+    "Amounts like 1.234,56, 1,234.56, 1 234,56 and 12.5 are all read correctly. An amount with three digits after the only separator (12,345) is refused instead of guessed, because it could mean 12.35 or 12 345."
+   ]
+  },
+  "fr": {
+   "slug": "csv-vers-xml-sepa",
+   "title": "Convertir un CSV en fichier SEPA XML (pain.001) – gratuit, en ligne",
+   "desc": "Convertissez un fichier CSV de paiements (virgule, point-virgule ou tabulation) en fichier XML de virements SEPA pain.001.001.09 ou .03. IBAN et communications vérifiés, dans votre navigateur.",
+   "h1": "Convertir un CSV en XML SEPA (pain.001)",
+   "lead": "Déposez un export CSV de votre logiciel comptable, d'Excel, de Google Sheets ou de la liste des membres de votre club. Le séparateur (virgule, point-virgule, tabulation) et l'encodage (UTF-8 ou Windows) sont détectés, les colonnes reconnues, et vous téléchargez un fichier pain.001 que votre banque accepte. Rien n'est envoyé.",
+   "how_h": "Comment convertir un CSV en fichier SEPA XML",
+   "steps": [
+    "Exportez ou enregistrez votre liste en CSV : une ligne par paiement, avec nom, IBAN, montant et communication. Noms de colonnes dans n'importe quelle langue, ou aucun.",
+    "Déposez le CSV ci-dessus. Vérifiez les colonnes choisies, indiquez votre compte et la date d'exécution.",
+    "Corrigez les lignes en rouge (IBAN erroné, communication structurée fausse, montant ambigu), vérifiez le nombre et le total, puis téléchargez le XML."
+   ],
+   "extra": [
+    "Les montants comme 1.234,56, 1,234.56, 1 234,56 et 12.5 sont tous bien lus. Un montant avec trois chiffres après le seul séparateur (12,345) est refusé plutôt que deviné, car il peut vouloir dire 12,35 ou 12 345."
+   ]
+  },
+  "nl": {
+   "slug": "csv-naar-sepa-xml",
+   "title": "CSV naar SEPA XML omzetten (pain.001) – gratis, online",
+   "desc": "Zet een CSV-bestand met betalingen (komma, puntkomma of tab) om in een SEPA-overschrijvingsbestand pain.001.001.09 of .03. IBAN's en mededelingen gecontroleerd, in uw browser.",
+   "h1": "CSV omzetten naar SEPA XML (pain.001)",
+   "lead": "Sleep een CSV-export uit uw boekhoudpakket, Excel, Google Sheets of de ledenlijst van uw club hierheen. Het scheidingsteken (komma, puntkomma, tab) en de codering (UTF-8 of Windows) worden herkend, de kolommen ook, en u downloadt een pain.001-bestand dat uw bank aanvaardt. Er wordt niets verstuurd.",
+   "how_h": "Zo zet u een CSV om naar een SEPA XML-bestand",
+   "steps": [
+    "Exporteer of bewaar uw lijst als CSV: één rij per betaling, met naam, IBAN, bedrag en mededeling. Kolomnamen in om het even welke taal, of geen.",
+    "Sleep de CSV hierboven. Controleer de gekozen kolommen, vul uw rekening en de uitvoeringsdatum in.",
+    "Verbeter de rode rijen (foute IBAN, foute gestructureerde mededeling, onduidelijk bedrag), controleer aantal en totaal, en download de XML."
+   ],
+   "extra": [
+    "Bedragen als 1.234,56, 1,234.56, 1 234,56 en 12.5 worden allemaal juist gelezen. Een bedrag met drie cijfers na het enige scheidingsteken (12,345) wordt geweigerd in plaats van geraden, want het kan 12,35 of 12.345 betekenen."
+   ]
+  }
+ },
+ "bulk": {
+  "en": {
+   "slug": "bulk-payment-file",
+   "title": "Bulk payment file from Excel – pay many people at once with one SEPA batch",
+   "desc": "Pay suppliers, volunteers, refunds or allowances in one batch: turn your Excel list into a SEPA bulk transfer file and sign it once in your online banking. Free, checked, private.",
+   "h1": "Make a bulk payment file from Excel",
+   "lead": "Paying 20 refunds, volunteer allowances or supplier invoices one by one takes an evening and invites typos. Put them in a spreadsheet, drop it here, and upload one SEPA batch file to your bank: you check the total and sign once.",
+   "how_h": "How to pay a list of people in one batch",
+   "steps": [
+    "List the payments in Excel: name, IBAN, amount and communication (or the structured communication from each invoice).",
+    "Drop the file above, enter your account and the date. Every IBAN and reference is checked; fix what is marked.",
+    "Download the XML, upload it in your bank's batch payment menu, compare the count and total, and sign the batch."
+   ],
+   "extra": [
+    "With batch booking on, your statement shows one debit for the whole file; turn it off to see each payment on its own line.",
+    "Typical uses: a club refunding a cancelled camp, a parents' association reimbursing volunteers, an association paying expense claims, a small company paying a week of supplier invoices."
+   ]
+  },
+  "fr": {
+   "slug": "virement-groupe",
+   "title": "Virement groupé depuis Excel – fichier SEPA pour payer plusieurs bénéficiaires",
+   "desc": "Faites un virement groupé : transformez votre liste Excel (remboursements, défraiements, fournisseurs) en fichier SEPA et signez une seule fois dans votre banque en ligne. Gratuit, vérifié, privé.",
+   "h1": "Faire un virement groupé depuis Excel",
+   "lead": "Payer 20 remboursements, défraiements de bénévoles ou factures fournisseurs un par un prend une soirée et ouvre la porte aux fautes de frappe. Mettez-les dans un tableau, déposez-le ici et importez un seul fichier SEPA dans votre banque : vous vérifiez le total et signez une fois.",
+   "how_h": "Comment payer une liste de personnes en un seul virement groupé",
+   "steps": [
+    "Listez les paiements dans Excel : nom, IBAN, montant et communication (ou la communication structurée de chaque facture).",
+    "Déposez le fichier ci-dessus, indiquez votre compte et la date. Chaque IBAN et chaque communication est vérifié ; corrigez ce qui est signalé.",
+    "Téléchargez le XML, importez-le dans le menu des paiements groupés de votre banque, comparez le nombre et le total, et signez le lot."
+   ],
+   "extra": [
+    "Avec « une seule ligne sur mon extrait » (batch booking), votre extrait montre un seul débit pour tout le fichier ; décochez pour voir chaque paiement séparément.",
+    "Usages courants : un club qui rembourse un stage annulé, une association de parents qui défraie ses bénévoles, une ASBL qui paie des notes de frais, une petite entreprise qui règle ses factures fournisseurs de la semaine."
+   ]
+  },
+  "nl": {
+   "slug": "groepsbetaling",
+   "title": "Groepsbetaling vanuit Excel – SEPA-betaalbestand om veel mensen tegelijk te betalen",
+   "desc": "Doe een groepsbetaling: zet uw Excel-lijst (terugbetalingen, vrijwilligersvergoedingen, leveranciers) om in een SEPA-betaalbestand en teken één keer in uw onlinebankieren. Gratis, gecontroleerd, privé.",
+   "h1": "Een groepsbetaling maken vanuit Excel",
+   "lead": "Twintig terugbetalingen, vrijwilligersvergoedingen of leveranciersfacturen één voor één betalen kost een avond en geeft tikfouten. Zet ze in een rekenblad, sleep het hierheen en laad één SEPA-bestand op in uw bank: u controleert het totaal en tekent één keer.",
+   "how_h": "Zo betaalt u een lijst mensen in één groepsbetaling",
+   "steps": [
+    "Zet de betalingen in Excel: naam, IBAN, bedrag en mededeling (of de gestructureerde mededeling van elke factuur).",
+    "Sleep het bestand hierboven, vul uw rekening en de datum in. Elke IBAN en mededeling wordt gecontroleerd; verbeter wat gemeld wordt.",
+    "Download de XML, laad hem op in het menu groepsbetalingen van uw bank, vergelijk aantal en totaal, en teken de reeks."
+   ],
+   "extra": [
+    "Met « één lijn op mijn uittreksel » (batch booking) toont uw uittreksel één debet voor het hele bestand; vink het uit om elke betaling apart te zien.",
+    "Typisch gebruik: een club die een geannuleerd kamp terugbetaalt, een ouderraad die vrijwilligers vergoedt, een vzw die onkostennota's betaalt, een kleine onderneming die haar leveranciersfacturen van de week betaalt."
+   ]
+  }
+ },
+ "ogm": {
+  "en": {
+   "slug": "belgian-structured-communication",
+   "title": "Belgian structured communication (OGM/VCS) check – pay invoices in bulk without typos",
+   "desc": "Check Belgian structured communications (+++123/4567/89002+++) in bulk and put them in a SEPA payment file as structured references, so suppliers match your payments automatically.",
+   "h1": "Belgian structured communication (+++…+++): check and pay in bulk",
+   "lead": "A Belgian structured communication (OGM / VCS) has 12 digits; the last two are a check (the first ten modulo 97). One wrong digit and the supplier cannot match your payment. Put the communications from your invoices in a column: each one is checked and written as a structured reference in the SEPA file.",
+   "how_h": "How to pay invoices with a structured communication",
+   "steps": [
+    "Copy each invoice's structured communication into the communication column, as printed: +++090/9337/55493+++, ***090/9337/55493*** or just the 12 digits.",
+    "Drop the sheet above: a communication with wrong check digits is shown in red with its line number.",
+    "Download the file: each payment carries the reference as a structured creditor reference (type SCOR, issuer BBA), as Belgian banks expect."
+   ],
+   "extra": [
+    "RF creditor references (ISO 11649, e.g. RF18 5390 0754 7034), used in Belgium, Finland, the Netherlands and elsewhere, are checked the same way."
+   ]
+  },
+  "fr": {
+   "slug": "communication-structuree",
+   "title": "Vérifier une communication structurée (+++…+++) et payer des factures en lot",
+   "desc": "Vérifiez en lot les communications structurées belges (+++123/4567/89002+++) et intégrez-les dans un fichier SEPA comme références structurées : le fournisseur rapproche vos paiements automatiquement.",
+   "h1": "Communication structurée (+++…+++) : vérifier et payer en lot",
+   "lead": "Une communication structurée belge a 12 chiffres ; les deux derniers sont un contrôle (les dix premiers modulo 97). Un seul chiffre faux et le fournisseur ne retrouve pas votre paiement. Mettez les communications de vos factures dans une colonne : chacune est vérifiée et écrite comme référence structurée dans le fichier SEPA.",
+   "how_h": "Comment payer des factures avec communication structurée",
+   "steps": [
+    "Copiez la communication structurée de chaque facture dans la colonne communication, telle qu'imprimée : +++090/9337/55493+++, ***090/9337/55493*** ou les 12 chiffres.",
+    "Déposez le tableau ci-dessus : une communication aux chiffres de contrôle faux s'affiche en rouge avec son numéro de ligne.",
+    "Téléchargez le fichier : chaque paiement porte la communication comme référence structurée (type SCOR, émetteur BBA), comme l'attendent les banques belges."
+   ],
+   "extra": [
+    "Les références RF (ISO 11649, p. ex. RF18 5390 0754 7034), utilisées en Belgique, en Finlande, aux Pays-Bas et ailleurs, sont vérifiées de la même façon."
+   ]
+  },
+  "nl": {
+   "slug": "gestructureerde-mededeling",
+   "title": "Gestructureerde mededeling (+++…+++) controleren en facturen in één keer betalen",
+   "desc": "Controleer Belgische gestructureerde mededelingen (+++123/4567/89002+++) in bulk en zet ze als gestructureerde referentie in een SEPA-betaalbestand, zodat leveranciers uw betalingen automatisch koppelen.",
+   "h1": "Gestructureerde mededeling (+++…+++): controleren en in bulk betalen",
+   "lead": "Een Belgische gestructureerde mededeling heeft 12 cijfers; de laatste twee zijn een controle (de eerste tien modulo 97). Eén fout cijfer en de leverancier vindt uw betaling niet terug. Zet de mededelingen van uw facturen in een kolom: elke mededeling wordt gecontroleerd en als gestructureerde referentie in het SEPA-bestand geschreven.",
+   "how_h": "Zo betaalt u facturen met een gestructureerde mededeling",
+   "steps": [
+    "Kopieer de gestructureerde mededeling van elke factuur in de kolom mededeling, zoals gedrukt: +++090/9337/55493+++, ***090/9337/55493*** of de 12 cijfers.",
+    "Sleep het rekenblad hierboven: een mededeling met foute controlecijfers verschijnt in het rood met haar rijnummer.",
+    "Download het bestand: elke betaling draagt de mededeling als gestructureerde referentie (type SCOR, uitgever BBA), zoals Belgische banken verwachten."
+   ],
+   "extra": [
+    "RF-referenties (ISO 11649, bv. RF18 5390 0754 7034), gebruikt in België, Finland, Nederland en elders, worden op dezelfde manier gecontroleerd."
+   ]
+  }
+ },
+ "pain001": {
+  "en": {
+   "slug": "pain-001-xml-generator",
+   "title": "pain.001.001.09 XML generator – ISO 20022 SEPA credit transfer, XSD-valid",
+   "desc": "Generate ISO 20022 pain.001.001.09 or pain.001.001.03 customer credit transfer initiation files from a spreadsheet. XSD-valid, control sum and count included, IBAN-only (BIC optional).",
+   "h1": "pain.001 XML generator (ISO 20022, versions 09 and 03)",
+   "lead": "For developers, bookkeepers and treasurers who need a correct Customer Credit Transfer Initiation file without writing one by hand: one payment information block, service level SEPA, charges SLEV, control sum and count, structured or unstructured remittance. Every generated file is tested against the official ISO 20022 XSD.",
+   "how_h": "What the generated file contains",
+   "steps": [
+    "Group header: message ID, creation time, number of transactions, control sum, initiating party.",
+    "One payment information block: method TRF, batch booking (your choice), service level SEPA, requested execution date, debtor, debtor account and agent (BIC or NOTPROVIDED), charge bearer SLEV.",
+    "One credit transfer per line: end-to-end ID (yours or generated), amount in EUR, creditor agent BIC if given, creditor name and IBAN, remittance as free text (max 140) or a structured SCOR reference (Belgian OGM with issuer BBA, or ISO 11649 RF)."
+   ],
+   "extra": [
+    "Version 09 writes the requested execution date as <ReqdExctnDt><Dt> and BICs as <BICFI>; version 03 uses <ReqdExctnDt> and <BIC>. Postal addresses are not written in v1; payments to SEPA countries outside the EEA (Switzerland, the UK, Monaco…) are flagged, because the payer's address must travel with them."
+   ]
+  }
+ },
+ "kbc": {
+  "en": {
+   "slug": "kbc-sepa-payment-file",
+   "title": "KBC SEPA payment file from Excel – upload a batch in KBC Business Dashboard",
+   "desc": "Make a SEPA payment file (pain.001 XML) from your Excel or CSV list and upload it in KBC KBC Business Dashboard. IBANs and structured communications checked, free, nothing uploaded here.",
+   "h1": "Upload a batch of payments to KBC: from Excel to SEPA XML",
+   "lead": "KBC takes payment batches as an ISO 20022 pain.001 XML file in KBC Business Dashboard. Drop your spreadsheet here, check every line, download the file, and upload it to KBC: one signature instead of typing each transfer.",
+   "how_h": "How to upload the file in KBC",
+   "steps": [
+    "Log in to the KBC Business Dashboard and open KBC-Online for Business.",
+    "In the Pay (Betalen) module, upload the XML file you downloaded here.",
+    "Check the count and the total KBC shows, then sign the file so it is processed."
+   ],
+   "extra": [
+    "The administrator of your company's dashboard grants file upload per user (Settings › Company settings › Users › Online for Business). KBC accepts pain.001 versions 03 and 09. We found no file upload in the KBC Mobile app for private accounts.",
+    "KBC's separate File Check portal also reads Excel and CSV, but only to check the payees (Verification of Payee); it does not pay.",
+    "Not affiliated with KBC. Bank menus change: if a step differs, look for \"payment files\" or \"upload\"."
+   ]
+  },
+  "fr": {
+   "slug": "fichier-sepa-kbc",
+   "title": "Fichier SEPA KBC depuis Excel – virement groupé dans KBC Business Dashboard",
+   "desc": "Créez un fichier de virements SEPA (XML pain.001) depuis votre liste Excel ou CSV et chargez-le dans KBC KBC Business Dashboard. IBAN et communications structurées vérifiés, gratuit, rien n'est envoyé ici.",
+   "h1": "Virement groupé chez KBC : d'Excel au fichier SEPA XML",
+   "lead": "KBC accepte les lots de paiements sous forme de fichier XML ISO 20022 pain.001 dans KBC Business Dashboard. Déposez votre tableau ici, vérifiez chaque ligne, téléchargez le fichier et chargez-le chez KBC : une seule signature au lieu de taper chaque virement.",
+   "how_h": "Comment charger le fichier chez KBC",
+   "steps": [
+    "Connectez-vous au KBC Business Dashboard et ouvrez KBC-Online for Business.",
+    "Dans le module Payer (Betalen), chargez le fichier XML téléchargé ici.",
+    "Vérifiez le nombre et le total affichés par KBC, puis signez le fichier pour qu'il soit traité."
+   ],
+   "extra": [
+    "L'administrateur du dashboard de votre entreprise donne le droit de charger des fichiers par utilisateur (Paramètres › Paramètres de l'entreprise › Utilisateurs › Online for Business). KBC accepte pain.001 versions 03 et 09. Nous n'avons pas trouvé d'import de fichier dans l'app KBC Mobile pour les comptes privés.",
+    "Le portail File Check de KBC lit aussi Excel et CSV, mais seulement pour vérifier les bénéficiaires (Verification of Payee) ; il ne paie pas.",
+    "Sans lien avec KBC. Les menus des banques changent : si une étape diffère, cherchez « fichiers de paiement » ou « charger »."
+   ]
+  },
+  "nl": {
+   "slug": "kbc-betaalbestand",
+   "title": "KBC betaalbestand uit Excel – groepsbetaling opladen in KBC Business Dashboard",
+   "desc": "Maak een SEPA-betaalbestand (XML pain.001) uit uw Excel- of CSV-lijst en laad het op in KBC KBC Business Dashboard. IBAN's en gestructureerde mededelingen gecontroleerd, gratis, hier wordt niets verstuurd.",
+   "h1": "Groepsbetaling bij KBC: van Excel naar SEPA XML",
+   "lead": "KBC aanvaardt reeksen betalingen als ISO 20022 pain.001 XML-bestand in KBC Business Dashboard. Sleep uw rekenblad hierheen, controleer elke rij, download het bestand en laad het op bij KBC: één handtekening in plaats van elke overschrijving in te typen.",
+   "how_h": "Zo laadt u het bestand op bij KBC",
+   "steps": [
+    "Meld u aan op het KBC Business Dashboard en open KBC-Online for Business.",
+    "Laad in de module Betalen het XML-bestand op dat u hier downloadde.",
+    "Controleer het aantal en het totaal dat KBC toont, en teken het bestand zodat het verwerkt wordt."
+   ],
+   "extra": [
+    "De beheerder van het dashboard van uw onderneming geeft per gebruiker het recht om bestanden op te laden (Instellingen › Bedrijfsinstellingen › Gebruikers › Online for Business). KBC aanvaardt pain.001 versie 03 en 09. We vonden geen bestandsupload in de KBC Mobile-app voor privérekeningen.",
+    "Het aparte File Check-portaal van KBC leest ook Excel en CSV, maar enkel om de begunstigden te controleren (Verification of Payee); het betaalt niet.",
+    "Geen band met KBC. Bankmenu's veranderen: wijkt een stap af, zoek dan naar « betaalbestanden » of « opladen »."
+   ]
+  }
+ },
+ "bnp": {
+  "en": {
+   "slug": "bnp-paribas-fortis-sepa-file",
+   "title": "BNP Paribas Fortis SEPA payment file from Excel – upload a batch in Easy Banking Business",
+   "desc": "Make a SEPA payment file (pain.001 XML) from your Excel or CSV list and upload it in BNP Paribas Fortis Easy Banking Business. IBANs and structured communications checked, free, nothing uploaded here.",
+   "h1": "Upload a batch of payments to BNP Paribas Fortis: from Excel to SEPA XML",
+   "lead": "BNP Paribas Fortis takes payment batches as an ISO 20022 pain.001 XML file in Easy Banking Business. Drop your spreadsheet here, check every line, download the file, and upload it to BNP Paribas Fortis: one signature instead of typing each transfer.",
+   "how_h": "How to upload the file in BNP Paribas Fortis",
+   "steps": [
+    "Log in to Easy Banking Business.",
+    "In the Payments module, choose the import of transfer files and select the XML downloaded here.",
+    "Check the count and the total, then sign the batch."
+   ],
+   "extra": [
+    "Easy Banking Business includes importing transfer files in its Payments module; the exact menu names may differ in your version. Use pain.001.001.09 (the default here). We did not confirm a file import in Easy Banking Web for private accounts. The same steps apply to Fintro business customers.",
+    "Since 15 November 2026 BNP Paribas Fortis requires structured or hybrid postal addresses where an address is given. This page writes no addresses, which is fine for SEPA payments inside the EEA.",
+    "Not affiliated with BNP Paribas Fortis. Bank menus change: if a step differs, look for \"payment files\" or \"upload\"."
+   ]
+  },
+  "fr": {
+   "slug": "fichier-sepa-bnp-paribas-fortis",
+   "title": "Fichier SEPA BNP Paribas Fortis depuis Excel – virement groupé dans Easy Banking Business",
+   "desc": "Créez un fichier de virements SEPA (XML pain.001) depuis votre liste Excel ou CSV et chargez-le dans BNP Paribas Fortis Easy Banking Business. IBAN et communications structurées vérifiés, gratuit, rien n'est envoyé ici.",
+   "h1": "Virement groupé chez BNP Paribas Fortis : d'Excel au fichier SEPA XML",
+   "lead": "BNP Paribas Fortis accepte les lots de paiements sous forme de fichier XML ISO 20022 pain.001 dans Easy Banking Business. Déposez votre tableau ici, vérifiez chaque ligne, téléchargez le fichier et chargez-le chez BNP Paribas Fortis : une seule signature au lieu de taper chaque virement.",
+   "how_h": "Comment charger le fichier chez BNP Paribas Fortis",
+   "steps": [
+    "Connectez-vous à Easy Banking Business.",
+    "Dans le module Paiements, choisissez l'import de fichiers de virements et sélectionnez le XML téléchargé ici.",
+    "Vérifiez le nombre et le total, puis signez le lot."
+   ],
+   "extra": [
+    "Easy Banking Business permet d'importer des fichiers de virements dans son module Paiements ; les noms exacts des menus peuvent varier selon votre version. Utilisez pain.001.001.09 (le choix par défaut ici). Nous n'avons pas confirmé d'import de fichier dans Easy Banking Web pour les comptes privés. Les mêmes étapes valent pour les clients professionnels Fintro.",
+    "Depuis le 15 novembre 2026, BNP Paribas Fortis exige des adresses structurées ou hybrides quand une adresse est donnée. Cette page n'écrit pas d'adresse, ce qui convient pour les paiements SEPA dans l'EEE.",
+    "Sans lien avec BNP Paribas Fortis. Les menus des banques changent : si une étape diffère, cherchez « fichiers de paiement » ou « charger »."
+   ]
+  },
+  "nl": {
+   "slug": "bnp-paribas-fortis-betaalbestand",
+   "title": "BNP Paribas Fortis betaalbestand uit Excel – groepsbetaling opladen in Easy Banking Business",
+   "desc": "Maak een SEPA-betaalbestand (XML pain.001) uit uw Excel- of CSV-lijst en laad het op in BNP Paribas Fortis Easy Banking Business. IBAN's en gestructureerde mededelingen gecontroleerd, gratis, hier wordt niets verstuurd.",
+   "h1": "Groepsbetaling bij BNP Paribas Fortis: van Excel naar SEPA XML",
+   "lead": "BNP Paribas Fortis aanvaardt reeksen betalingen als ISO 20022 pain.001 XML-bestand in Easy Banking Business. Sleep uw rekenblad hierheen, controleer elke rij, download het bestand en laad het op bij BNP Paribas Fortis: één handtekening in plaats van elke overschrijving in te typen.",
+   "how_h": "Zo laadt u het bestand op bij BNP Paribas Fortis",
+   "steps": [
+    "Meld u aan op Easy Banking Business.",
+    "Kies in de module Betalingen het importeren van overschrijvingsbestanden en selecteer de XML die u hier downloadde.",
+    "Controleer het aantal en het totaal, en teken de reeks."
+   ],
+   "extra": [
+    "Easy Banking Business laat toe overschrijvingsbestanden te importeren in de module Betalingen; de juiste menunamen kunnen verschillen in uw versie. Gebruik pain.001.001.09 (de standaard hier). We konden geen bestandsimport bevestigen in Easy Banking Web voor privérekeningen. Dezelfde stappen gelden voor zakelijke klanten van Fintro.",
+    "Sinds 15 november 2026 vraagt BNP Paribas Fortis gestructureerde of hybride adressen wanneer een adres wordt meegegeven. Deze pagina schrijft geen adressen, wat volstaat voor SEPA-betalingen binnen de EER.",
+    "Geen band met BNP Paribas Fortis. Bankmenu's veranderen: wijkt een stap af, zoek dan naar « betaalbestanden » of « opladen »."
+   ]
+  }
+ },
+ "belfius": {
+  "en": {
+   "slug": "belfius-sepa-payment-file",
+   "title": "Belfius SEPA payment file from Excel – upload a batch in Belfius Direct Net",
+   "desc": "Make a SEPA payment file (pain.001 XML) from your Excel or CSV list and upload it in Belfius Belfius Direct Net. IBANs and structured communications checked, free, nothing uploaded here.",
+   "h1": "Upload a batch of payments to Belfius: from Excel to SEPA XML",
+   "lead": "Belfius takes payment batches as an ISO 20022 pain.001 XML file in Belfius Direct Net. Drop your spreadsheet here, check every line, download the file, and upload it to Belfius: one signature instead of typing each transfer.",
+   "how_h": "How to upload the file in Belfius",
+   "steps": [
+    "Log in to Belfius Direct Net (Business) and open the payment file upload.",
+    "Click Browse, select the XML downloaded here, then Upload.",
+    "Sign it under Operations › Payment files › To sign. Unsigned files are deleted after 30 days."
+   ],
+   "extra": [
+    "Belfius follows the Febelfin pain.001.001.09 standard (its 2023 guide) and still lists version 03. It works out the beneficiary's BIC from the IBAN itself, so the BIC column can stay empty.",
+    "Belfius also has its own Excel/CSV template, only on request and with names cut at 26 characters; this page has no such limit and needs no request.",
+    "Not affiliated with Belfius. Bank menus change: if a step differs, look for \"payment files\" or \"upload\"."
+   ]
+  },
+  "fr": {
+   "slug": "fichier-sepa-belfius",
+   "title": "Fichier SEPA Belfius depuis Excel – virement groupé dans Belfius Direct Net",
+   "desc": "Créez un fichier de virements SEPA (XML pain.001) depuis votre liste Excel ou CSV et chargez-le dans Belfius Belfius Direct Net. IBAN et communications structurées vérifiés, gratuit, rien n'est envoyé ici.",
+   "h1": "Virement groupé chez Belfius : d'Excel au fichier SEPA XML",
+   "lead": "Belfius accepte les lots de paiements sous forme de fichier XML ISO 20022 pain.001 dans Belfius Direct Net. Déposez votre tableau ici, vérifiez chaque ligne, téléchargez le fichier et chargez-le chez Belfius : une seule signature au lieu de taper chaque virement.",
+   "how_h": "Comment charger le fichier chez Belfius",
+   "steps": [
+    "Connectez-vous à Belfius Direct Net (Business) et ouvrez le chargement de fichiers de paiement.",
+    "Cliquez sur Parcourir, choisissez le XML téléchargé ici, puis Charger.",
+    "Signez-le dans Opérations › Fichiers de paiement › À signer. Les fichiers non signés sont supprimés après 30 jours."
+   ],
+   "extra": [
+    "Belfius suit le standard Febelfin pain.001.001.09 (son guide 2023) et accepte encore la version 03. Elle déduit elle-même le BIC du bénéficiaire à partir de l'IBAN : la colonne BIC peut rester vide.",
+    "Belfius a aussi son propre modèle Excel/CSV, seulement sur demande et avec des noms limités à 26 caractères ; cette page n'a pas cette limite et ne demande rien.",
+    "Sans lien avec Belfius. Les menus des banques changent : si une étape diffère, cherchez « fichiers de paiement » ou « charger »."
+   ]
+  },
+  "nl": {
+   "slug": "belfius-betaalbestand",
+   "title": "Belfius betaalbestand uit Excel – groepsbetaling opladen in Belfius Direct Net",
+   "desc": "Maak een SEPA-betaalbestand (XML pain.001) uit uw Excel- of CSV-lijst en laad het op in Belfius Belfius Direct Net. IBAN's en gestructureerde mededelingen gecontroleerd, gratis, hier wordt niets verstuurd.",
+   "h1": "Groepsbetaling bij Belfius: van Excel naar SEPA XML",
+   "lead": "Belfius aanvaardt reeksen betalingen als ISO 20022 pain.001 XML-bestand in Belfius Direct Net. Sleep uw rekenblad hierheen, controleer elke rij, download het bestand en laad het op bij Belfius: één handtekening in plaats van elke overschrijving in te typen.",
+   "how_h": "Zo laadt u het bestand op bij Belfius",
+   "steps": [
+    "Meld u aan op Belfius Direct Net (Business) en open het opladen van betalingsbestanden.",
+    "Klik op Bladeren, kies de XML die u hier downloadde en klik op Opladen.",
+    "Teken hem onder Verrichtingen › Betalingsbestanden › Te tekenen. Niet-getekende bestanden worden na 30 dagen gewist."
+   ],
+   "extra": [
+    "Belfius volgt de Febelfin-standaard pain.001.001.09 (haar gids 2023) en aanvaardt nog versie 03. Ze leidt de BIC van de begunstigde zelf af uit de IBAN: de kolom BIC mag leeg blijven.",
+    "Belfius heeft ook een eigen Excel/CSV-sjabloon, enkel op aanvraag en met namen beperkt tot 26 tekens; deze pagina heeft die limiet niet en vraagt niets.",
+    "Geen band met Belfius. Bankmenu's veranderen: wijkt een stap af, zoek dan naar « betaalbestanden » of « opladen »."
+   ]
+  }
+ },
+ "ing": {
+  "en": {
+   "slug": "ing-sepa-payment-file",
+   "title": "ING SEPA payment file from Excel – upload a batch in Business'Bank",
+   "desc": "Make a SEPA payment file (pain.001 XML) from your Excel or CSV list and upload it in ING Business'Bank. IBANs and structured communications checked, free, nothing uploaded here.",
+   "h1": "Upload a batch of payments to ING: from Excel to SEPA XML",
+   "lead": "ING takes payment batches as an ISO 20022 pain.001 XML file in Business'Bank. Drop your spreadsheet here, check every line, download the file, and upload it to ING: one signature instead of typing each transfer.",
+   "how_h": "How to upload the file in ING",
+   "steps": [
+    "Log in to ING Business'Bank and open Payment files › Upload or create › Upload a file.",
+    "Select the XML downloaded here (up to 10 MB per file).",
+    "Send it for execution, then sign it under Files to sign."
+   ],
+   "extra": [
+    "ING Belgium's Payment File Centre accepts pain.001.001.02, .03 and .09 (its December 2026 user guide). 10 MB is roughly 15,000 payments from this page. Menu names here are translated from the English guide and may read slightly differently in your language.",
+    "We did not confirm a file upload in Home'Bank for private accounts.",
+    "Not affiliated with ING. Bank menus change: if a step differs, look for \"payment files\" or \"upload\"."
+   ]
+  },
+  "fr": {
+   "slug": "fichier-sepa-ing",
+   "title": "Fichier SEPA ING depuis Excel – virement groupé dans Business'Bank",
+   "desc": "Créez un fichier de virements SEPA (XML pain.001) depuis votre liste Excel ou CSV et chargez-le dans ING Business'Bank. IBAN et communications structurées vérifiés, gratuit, rien n'est envoyé ici.",
+   "h1": "Virement groupé chez ING : d'Excel au fichier SEPA XML",
+   "lead": "ING accepte les lots de paiements sous forme de fichier XML ISO 20022 pain.001 dans Business'Bank. Déposez votre tableau ici, vérifiez chaque ligne, téléchargez le fichier et chargez-le chez ING : une seule signature au lieu de taper chaque virement.",
+   "how_h": "Comment charger le fichier chez ING",
+   "steps": [
+    "Connectez-vous à ING Business'Bank et ouvrez Fichiers de paiement › Charger ou créer › Charger un fichier.",
+    "Choisissez le XML téléchargé ici (jusqu'à 10 Mo par fichier).",
+    "Envoyez-le pour exécution, puis signez-le dans Fichiers à signer."
+   ],
+   "extra": [
+    "Le Payment File Centre d'ING Belgique accepte pain.001.001.02, .03 et .09 (guide utilisateur de décembre 2026). 10 Mo représentent environ 15 000 paiements avec cette page. Les noms de menus sont traduits du guide anglais et peuvent différer un peu dans votre langue.",
+    "Nous n'avons pas confirmé d'import de fichier dans Home'Bank pour les comptes privés.",
+    "Sans lien avec ING. Les menus des banques changent : si une étape diffère, cherchez « fichiers de paiement » ou « charger »."
+   ]
+  },
+  "nl": {
+   "slug": "ing-betaalbestand",
+   "title": "ING betaalbestand uit Excel – groepsbetaling opladen in Business'Bank",
+   "desc": "Maak een SEPA-betaalbestand (XML pain.001) uit uw Excel- of CSV-lijst en laad het op in ING Business'Bank. IBAN's en gestructureerde mededelingen gecontroleerd, gratis, hier wordt niets verstuurd.",
+   "h1": "Groepsbetaling bij ING: van Excel naar SEPA XML",
+   "lead": "ING aanvaardt reeksen betalingen als ISO 20022 pain.001 XML-bestand in Business'Bank. Sleep uw rekenblad hierheen, controleer elke rij, download het bestand en laad het op bij ING: één handtekening in plaats van elke overschrijving in te typen.",
+   "how_h": "Zo laadt u het bestand op bij ING",
+   "steps": [
+    "Meld u aan op ING Business'Bank en open Betaalbestanden › Opladen of aanmaken › Een bestand opladen.",
+    "Kies de XML die u hier downloadde (tot 10 MB per bestand).",
+    "Verstuur hem voor uitvoering en teken hem onder Te tekenen bestanden."
+   ],
+   "extra": [
+    "Het Payment File Centre van ING België aanvaardt pain.001.001.02, .03 en .09 (gebruikersgids van december 2026). 10 MB is ongeveer 15.000 betalingen van deze pagina. De menunamen zijn vertaald uit de Engelse gids en kunnen in uw taal wat anders klinken.",
+    "We konden geen bestandsupload bevestigen in Home'Bank voor privérekeningen.",
+    "Geen band met ING. Bankmenu's veranderen: wijkt een stap af, zoek dan naar « betaalbestanden » of « opladen »."
+   ]
+  }
+ }
+}
